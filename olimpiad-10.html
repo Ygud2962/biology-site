@@ -1,431 +1,28 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Олимпиада по биологии: 10-11 класс - Интерактивный тест</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --primary: #0D3B2E; --primary-light: #1B5E5B; --accent: #C9A961;
-            --accent-light: #D4B570; --bg: #FAFAF7; --text: #2B2D42; --white: #FFFFFF;
-            --correct: #28a745; --incorrect: #dc3545;
-        }
-        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-        body { font-family: 'Raleway', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
-
-        .nav {
-            position: fixed; top: 0; left: 0; right: 0;
-            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px);
-            padding: 1rem 2rem; box-shadow: 0 2px 20px rgba(13,59,46,0.1); z-index: 1000;
-        }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--primary); text-decoration: none; letter-spacing: 1px; z-index: 1001; }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.3s; position: relative; }
-        .nav-links a:after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
-        .nav-links a:hover { color: var(--accent); }
-        .nav-links a:hover:after { width: 100%; }
-
-        .burger { display: none; flex-direction: column; justify-content: space-between; width: 28px; height: 20px; cursor: pointer; z-index: 1001; background: none; border: none; padding: 0; }
-        .burger span { display: block; width: 100%; height: 2px; background: var(--primary); transition: all 0.3s ease; border-radius: 2px; }
-        .burger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-        .burger.active span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
-        .burger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-
-        .mobile-menu {
-            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            z-index: 999; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.4s ease;
-        }
-        .mobile-menu.active { display: flex; opacity: 1; }
-        .mobile-menu ul { list-style: none; text-align: center; }
-        .mobile-menu li { margin: 1.5rem 0; transform: translateY(20px); opacity: 0; transition: all 0.4s ease; }
-        .mobile-menu.active li { transform: translateY(0); opacity: 1; }
-        .mobile-menu.active li:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-menu.active li:nth-child(2) { transition-delay: 0.2s; }
-        .mobile-menu.active li:nth-child(3) { transition-delay: 0.3s; }
-        .mobile-menu.active li:nth-child(4) { transition-delay: 0.4s; }
-        .mobile-menu a { color: var(--white); text-decoration: none; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; letter-spacing: 1px; transition: color 0.3s; position: relative; }
-        .mobile-menu a:hover { color: var(--accent); }
-
-        .header {
-            background: linear-gradient(-45deg, var(--primary), var(--primary-light), #0f4d45, #1a5f5a);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            color: var(--white); padding: 8rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
-        }
-        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .header:before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,169,97,0.15) 0%, transparent 70%); border-radius: 50%; }
-        .header h1 { font-size: 2.8rem; margin-bottom: 1rem; letter-spacing: 2px; position: relative; z-index: 1; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .header p { font-size: 1.1rem; opacity: 0.95; font-weight: 300; max-width: 800px; margin: 0 auto; position: relative; z-index: 1; line-height: 1.8; }
-
-        .main-wrapper { display: flex; max-width: 1400px; margin: 0 auto; position: relative; }
-        .content { flex: 1; padding: 2rem 2rem; max-width: 1100px; }
-
-        .side-nav {
-            position: sticky; top: 100px; width: 300px; padding: 2rem 1.5rem;
-            background: var(--white); border-radius: 15px; box-shadow: 0 5px 20px rgba(13,59,46,0.1);
-            margin-left: 2rem; align-self: flex-start; max-height: calc(100vh - 120px); overflow-y: auto;
-        }
-        .side-nav h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent); }
-        .nav-section { margin-bottom: 1rem; }
-        .nav-section h4 {
-            font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(201,169,97,0.3); font-weight: 600; cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center; transition: color 0.3s;
-        }
-        .nav-section h4:hover { color: var(--accent); }
-        .nav-section h4::after { content: '▼'; font-size: 0.7rem; transition: transform 0.3s ease; }
-        .nav-section.collapsed h4::after { transform: rotate(-90deg); }
-        .nav-section ul { list-style: none; padding-left: 0; }
-        .nav-section.collapsed ul { display: none; }
-        .nav-section li { margin-bottom: 0.3rem; }
-        .nav-section a {
-            display: block; padding: 0.5rem 1rem 0.5rem 1.5rem; color: var(--text); text-decoration: none;
-            border-radius: 6px; font-size: 0.85rem; font-weight: 500; transition: all 0.3s ease; border-left: 3px solid transparent;
-        }
-        .nav-section a:hover { background: rgba(201,169,97,0.1); border-left-color: var(--accent); color: var(--primary); transform: translateX(3px); }
-        .nav-section a.active { background: rgba(13,59,46,0.1); border-left-color: var(--primary); color: var(--primary); font-weight: 600; }
-        .nav-section a.answered-correct { border-left-color: var(--correct); }
-        .nav-section a.answered-wrong { border-left-color: var(--incorrect); }
-        .nav-section a.unanswered { border-left-color: #ff9800; }
-
-        .section-title {
-            font-size: 1.8rem; color: var(--primary); margin: 3rem 0 1rem; padding-bottom: 0.8rem;
-            border-bottom: 3px solid var(--accent); display: inline-block; position: relative; scroll-margin-top: 100px;
-        }
-        .section-title:after { content: ''; position: absolute; bottom: -3px; left: 0; width: 100px; height: 3px; background: var(--primary); }
-        .section-subtitle { font-size: 1rem; color: var(--text); opacity: 0.7; margin-bottom: 2rem; font-style: italic; display: block; }
-
-        .question-card {
-            background: var(--white); border-radius: 15px; padding: 2rem;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06); border-left: 5px solid var(--accent);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 1.5rem;
-            scroll-margin-top: 120px;
-        }
-        .question-card:hover { box-shadow: 0 15px 40px rgba(13,59,46,0.12); }
-        .question-card.correct { border-left-color: var(--correct); }
-        .question-card.incorrect { border-left-color: var(--incorrect); }
-        .question-card.highlight-unanswered { 
-            animation: pulse 2s ease-in-out 3;
-            border-left-color: #ff9800;
-            box-shadow: 0 0 20px rgba(255,152,0,0.4);
-        }
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,152,0,0.4); }
-            50% { box-shadow: 0 0 40px rgba(255,152,0,0.8); }
-        }
-
-        .question-number {
-            font-size: 0.9rem; color: var(--accent); font-weight: 600;
-            margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;
-        }
-        .question-text {
-            font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem; line-height: 1.7;
-        }
-        .question-text em { color: var(--primary-light); font-style: italic; }
-        .question-text strong { color: var(--primary); }
-
-        .image-placeholder {
-            background: linear-gradient(135deg, rgba(13,59,46,0.05), rgba(201,169,97,0.08));
-            border: 2px dashed var(--accent);
-            border-radius: 10px;
-            padding: 2rem;
-            text-align: center;
-            margin: 1rem 0;
-            color: var(--primary);
-            font-style: italic;
-        }
-
-        .options { display: flex; flex-direction: column; gap: 0.8rem; }
-        .option {
-            display: flex; align-items: center; padding: 1rem 1.5rem;
-            background: var(--bg); border: 2px solid transparent;
-            border-radius: 10px; cursor: pointer; transition: all 0.3s ease;
-        }
-        .option:hover { background: rgba(201,169,97,0.1); border-color: var(--accent); }
-        .option input[type="radio"],
-        .option input[type="checkbox"] {
-            margin-right: 1rem; width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary);
-        }
-        .option label { cursor: pointer; flex: 1; font-size: 1rem; line-height: 1.5; }
-        .option.correct { background: rgba(40,167,69,0.15); border-color: var(--correct); }
-        .option.incorrect { background: rgba(220,53,69,0.15); border-color: var(--incorrect); }
-        .option.correct label::after { content: ' ✓'; color: var(--correct); font-weight: bold; font-size: 1.2rem; }
-        .option.incorrect label::after { content: ' ✗'; color: var(--incorrect); font-weight: bold; font-size: 1.2rem; }
-
-        .matching-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0.8rem 1rem; background: var(--bg); border-radius: 8px;
-            margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
-        }
-        .matching-row label { flex: 1; font-weight: 500; }
-        .matching-row select {
-            padding: 0.5rem 1rem; border: 2px solid #e0e0e0; border-radius: 8px;
-            font-size: 0.95rem; font-family: 'Raleway', sans-serif; cursor: pointer;
-            background: var(--white); transition: border-color 0.3s;
-        }
-        .matching-row select:focus { outline: none; border-color: var(--accent); }
-        .matching-row.correct { background: rgba(40,167,69,0.15); border: 2px solid var(--correct); }
-        .matching-row.incorrect { background: rgba(220,53,69,0.15); border: 2px solid var(--incorrect); }
-
-        .mode-switcher {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 1.5rem 2rem;
-            background: var(--white);
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .mode-switcher h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.3rem; }
-        .mode-switcher p { font-size: 0.9rem; opacity: 0.7; }
-        .mode-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
-        .mode-btn {
-            padding: 0.8rem 1.5rem;
-            border: 2px solid var(--accent);
-            background: var(--white);
-            color: var(--primary);
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Raleway', sans-serif;
-        }
-        .mode-btn:hover { background: rgba(201,169,97,0.1); }
-        .mode-btn.active { background: var(--accent); color: var(--white); }
-
-        .progress-container {
-            max-width: 1100px;
-            margin: 1rem auto;
-            padding: 1rem 2rem;
-            background: var(--white);
-            border-radius: 15px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-        }
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: #e0e0e0;
-            border-radius: 5px;
-            overflow: hidden;
-            margin-top: 0.5rem;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--primary));
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-        .progress-text {
-            font-size: 0.9rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .check-btn {
-            display: block; width: 100%; padding: 1.2rem;
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            color: var(--primary); border: none; border-radius: 30px;
-            font-size: 1.1rem; font-weight: 600; cursor: pointer;
-            transition: all 0.3s ease; margin: 2rem 0;
-            font-family: 'Raleway', sans-serif;
-        }
-        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,169,97,0.5); }
-
-        .results {
-            background: var(--white); border-radius: 15px; padding: 2rem;
-            margin: 2rem 0; box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            border-left: 5px solid var(--accent); display: none;
-        }
-        .results.show { display: block; animation: fadeIn 0.5s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .results h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; }
-        .score { font-size: 2.5rem; color: var(--accent); font-weight: 700; margin: 1rem 0; font-family: 'Playfair Display', serif; }
-        .score-details { font-size: 1rem; opacity: 0.85; line-height: 1.8; }
-        .score-details strong { color: var(--primary); }
-        .reset-btn {
-            display: inline-block; padding: 0.8rem 2rem;
-            background: var(--primary); color: var(--white);
-            border: none; border-radius: 30px; cursor: pointer;
-            font-size: 1rem; font-weight: 600; margin-top: 1rem;
-            transition: all 0.3s ease; font-family: 'Raleway', sans-serif;
-        }
-        .reset-btn:hover { background: var(--accent); color: var(--primary); }
-
-        .answers-section {
-            background: var(--white); border-radius: 15px; padding: 2rem;
-            margin: 2rem 0; box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            border-left: 5px solid var(--accent);
-            display: none;
-        }
-        .answers-section.show { display: block; }
-        .answers-section h3 {
-            font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem;
-            padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent);
-        }
-        .answer-block {
-            background: var(--bg); border-radius: 10px; padding: 1.2rem 1.5rem;
-            margin-bottom: 1rem; border-left: 4px solid var(--correct);
-        }
-        .answer-block h4 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.5rem; }
-        .answer-block p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.3rem; }
-        .answer-block .correct-answer { color: var(--correct); font-weight: 600; }
-        .answer-block ul { list-style: none; padding-left: 0; margin-top: 0.5rem; }
-        .answer-block ul li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
-        .answer-block ul li:before { content: '✓'; position: absolute; left: 0; color: var(--correct); font-weight: bold; }
-
-        .legend {
-            background: var(--white); border-radius: 10px; padding: 1rem 1.5rem;
-            margin: 1.5rem 0; display: flex; gap: 1.5rem; flex-wrap: wrap;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-        }
-        .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
-        .legend-color { width: 20px; height: 20px; border-radius: 5px; }
-        .legend-color.correct { background: var(--correct); }
-        .legend-color.incorrect { background: var(--incorrect); }
-        .legend-color.unchecked { background: #e0e0e0; }
-
-        .download-banner {
-            background: linear-gradient(135deg, rgba(201,169,97,0.15), rgba(13,59,46,0.08));
-            border: 2px solid var(--accent);
-            border-radius: 15px;
-            padding: 1.5rem 2rem;
-            margin: 2rem auto;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .download-banner h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem; }
-        .download-banner .btn-download {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.8rem 1.5rem; background: var(--primary); color: var(--white);
-            text-decoration: none; border-radius: 30px; font-weight: 600; font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-        .download-banner .btn-download:hover { background: var(--accent); color: var(--primary); transform: translateY(-2px); }
-
-        .scroll-top-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            color: var(--primary);
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(201,169,97,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 998;
-        }
-        .scroll-top-btn.visible { opacity: 1; visibility: visible; }
-        .scroll-top-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(201,169,97,0.6); }
-        .scroll-top-btn svg { width: 28px; height: 28px; fill: currentColor; }
-
-        footer {
-            background: linear-gradient(135deg, var(--text), #1a1a2e);
-            color: var(--white); text-align: center; padding: 2.5rem; margin-top: 5rem; font-size: 0.9rem; position: relative; overflow: hidden;
-        }
-        footer:before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
-
-        @media (max-width: 1200px) {
-            .side-nav { display: none; }
-            .main-wrapper { max-width: 100%; }
-            .content { max-width: 100%; padding: 3rem 1.5rem; }
-        }
-        @media (max-width: 768px) {
-            .nav { padding: 1rem 1.5rem; }
-            .nav-links { display: none; }
-            .burger { display: flex; }
-            .header { padding: 6.5rem 1.5rem 3rem; }
-            .header h1 { font-size: 2.2rem; }
-            .header p { font-size: 1rem; }
-            .content { padding: 2rem 1rem; }
-            .mode-switcher { flex-direction: column; align-items: flex-start; }
-            .mode-buttons { width: 100%; justify-content: stretch; }
-            .mode-btn { flex: 1; text-align: center; }
-            .scroll-top-btn { width: 50px; height: 50px; bottom: 20px; right: 20px; }
-        }
-    </style>
-</head>
-<body>
-
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">🌿 БИОЛОГИЯ</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Главная</a></li>
-                <li><a href="materials.html">← Назад к материалам</a></li>
-                <li><a href="contacts.html">Контакты</a></li>
-            </ul>
-            <button class="burger" id="burger" aria-label="Меню">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <ul>
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="materials.html">← Назад к материалам</a></li>
-            <li><a href="contacts.html">Контакты</a></li>
-        </ul>
-    </div>
-
-    <div class="header">
-        <h1>🏆 Олимпиада по биологии: 10-11 класс</h1>
-        <p>Всероссийская олимпиада школьников 2025 года. Пригласительный этап. Интерактивный тест с двумя режимами проверки.</p>
-    </div>
-
-    <div class="download-banner">
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081e19"><title>Олимпиада · 10 класс · Биология | СШ № 3, Хойники</title><meta name="description" content="Общий комплект для 10–11 классов. Всероссийская олимпиада школьников 2025 года. Пригласительный этап. Интерактивный тест с двумя режимами проверки."><link rel="stylesheet" href="assets/atlas.css"><script defer src="assets/atlas-index.js"></script><script defer src="assets/atlas.js"></script><noscript><style>@media(max-width:680px){.mast-inner{height:auto;min-height:65px;flex-wrap:wrap;padding-block:8px}.mast-nav{position:static;display:flex;flex-wrap:wrap;background:transparent;padding:0;border:0;gap:8px 11px}.mast-nav a{line-height:28px}}.menu-open,.search-open,.toolbox,.save,.side-toggle{display:none!important}.side-nav .nav-section{display:block!important}</style></noscript></head><body class="olimpiad-10"><a class="skip" href="#main">К содержанию</a><header class="mast"><div class="mast-inner"><a href="index.html" class="wordmark" aria-label="Биология: на главную"><span class="seal" aria-hidden="true"></span>Биология</a><button class="menu-open" aria-expanded="false" aria-controls="top-nav" type="button">Меню</button><nav id="top-nav" class="mast-nav" aria-label="Главное меню"><a href="index.html">Атлас</a><a href="materials.html">Библиотека</a><a href="olimpiads.html" aria-current="page">Олимпиады</a><a href="contacts.html">Контакты</a></nav><button class="search-open" type="button" aria-label="Поиск по атласу" title="Поиск по атласу" aria-haspopup="dialog"><span class="search-glyph" aria-hidden="true"></span></button></div></header><main id="main"><section class="section-hero"><div class="wrap"><nav class="crumbs" aria-label="Путь по сайту"><a href="index.html">Атлас</a> <span aria-hidden="true">/</span> <a href="olimpiads.html">Олимпиады</a> <span aria-hidden="true">/</span> Олимпиада · 10 класс</nav><span class="eyebrow">Олимпиадная мастерская</span><h1>Олимпиада · 10 класс</h1><p>Общий комплект для 10–11 классов. Всероссийская олимпиада школьников 2025 года. Пригласительный этап. Интерактивный тест с двумя режимами проверки.</p></div></section><div class="wrap zone"><div class="download-banner">
         <div>
-            <h3>📥 Скачать оригинальные документы</h3>
-            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.3rem;">Официальные материалы олимпиады 2025 года</p>
+            <h3>Скачать оригинальные документы</h3>
+            <p>Официальные материалы олимпиады 2025 года</p>
         </div>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="files/olympiads/olympiad_10-11_tasks.pdf" class="btn-download" target="_blank">📄 Задания (PDF)</a>
-            <a href="files/olympiads/olympiad_10-11_answers.pdf" class="btn-download" target="_blank">✅ Ответы (PDF)</a>
-        </div>
-    </div>
-
-    <div class="mode-switcher">
         <div>
-            <h3>🎯 Выберите режим прохождения</h3>
+            <a href="files/olympiads/olympiad_10-11_tasks.pdf" class="btn-download" target="_blank" rel="noopener">Задания (PDF)</a>
+            <a href="files/olympiads/olympiad_10-11_answers.pdf" class="btn-download" target="_blank" rel="noopener">Ответы (PDF)</a>
+        </div>
+    </div><div class="mode-switcher" id="mode-switcher">
+        <div>
+            <h3>Выберите режим прохождения</h3>
             <p>Режим влияет на то, когда вы увидите правильные ответы</p>
         </div>
         <div class="mode-buttons">
-            <button class="mode-btn active" data-mode="instant" onclick="setMode('instant')">⚡ Мгновенная проверка</button>
-            <button class="mode-btn" data-mode="end" onclick="setMode('end')">📋 Проверка в конце</button>
+            <button class="mode-btn active" data-mode="instant" onclick="setMode('instant')">Мгновенная проверка</button>
+            <button class="mode-btn" data-mode="end" onclick="setMode('end')">Проверка в конце</button>
         </div>
-    </div>
-
-    <div class="progress-container">
+    </div><div class="progress-container">
         <div class="progress-text">Прогресс: <span id="progressText">0 / 47</span> вопросов решено</div>
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill"></div>
         </div>
-    </div>
-
-    <div class="main-wrapper">
+    </div><div class="main-wrapper">
         <div class="content">
 
             <div class="legend">
@@ -435,7 +32,7 @@
             </div>
 
             <!-- ЧАСТЬ 1 -->
-            <h2 class="section-title" id="section-part1">📝 Часть 1: Тестовые задания</h2>
+            <h2 class="section-title" id="section-part1">Часть 1: Тестовые задания</h2>
             <span class="section-subtitle">Один правильный ответ из четырёх. Максимум 5 баллов за задание. Всего: 150 баллов.</span>
 
             <div class="question-card" id="q1" data-answer="b" data-type="single">
@@ -485,7 +82,7 @@
             <div class="question-card" id="q5" data-answer="d" data-type="single">
                 <div class="question-number">Вопрос 5 (5 баллов)</div>
                 <div class="question-text">Охарактеризуйте образ жизни этого животного (на фото).</div>
-                <div class="image-placeholder">📷 Фотография животного (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Фотография животного (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q5" id="q5a" value="a"><label for="q5a">Нектонный хищник</label></div>
                     <div class="option"><input type="radio" name="q5" id="q5b" value="b"><label for="q5b">Роющий в толще грунта детритофаг</label></div>
@@ -497,7 +94,7 @@
             <div class="question-card" id="q6" data-answer="a" data-type="single">
                 <div class="question-number">Вопрос 6 (5 баллов)</div>
                 <div class="question-text">Этот скелет принадлежит...</div>
-                <div class="image-placeholder">📷 Фотография скелета (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Фотография скелета (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q6" id="q6a" value="a"><label for="q6a">Хрящевой рыбе</label></div>
                     <div class="option"><input type="radio" name="q6" id="q6b" value="b"><label for="q6b">Костной рыбе</label></div>
@@ -553,7 +150,7 @@
             <div class="question-card" id="q11" data-answer="c" data-type="single">
                 <div class="question-number">Вопрос 11 (5 баллов)</div>
                 <div class="question-text">Этот род однодольных цветковых растений занимает пятое место по числу видов среди высших растений. Виды разнообразны по местам обитания, часто доминируют в травянистом ярусе болот, лесов, лугов. Растения этого рода являются корневищными многолетниками, имеющими однополые цветки. Для удобства определения видов род разделён на три морфологические группы: одноколосковые, равноколосковые и разноколосковые. Выберите изображение представителя равноколосковой группы.</div>
-                <div class="image-placeholder">📷 Изображения растений (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Изображения растений (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q11" id="q11a" value="a"><label for="q11a">Вариант А</label></div>
                     <div class="option"><input type="radio" name="q11" id="q11b" value="b"><label for="q11b">Вариант Б</label></div>
@@ -565,7 +162,7 @@
             <div class="question-card" id="q12" data-answer="a" data-type="single">
                 <div class="question-number">Вопрос 12 (5 баллов)</div>
                 <div class="question-text">С помощью трансмиссионного электронного микроскопа была получена микрофотография среза некоторой клетки селагинеллы. В этой клетке одно ядро, которое из-за изогнутой формы самой клетки имеет изгиб. Какой клетке может принадлежать данный препарат?</div>
-                <div class="image-placeholder">📷 Микрофотография (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Микрофотография (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q12" id="q12a" value="a"><label for="q12a">Сперматозоиду</label></div>
                     <div class="option"><input type="radio" name="q12" id="q12b" value="b"><label for="q12b">Зиготе</label></div>
@@ -577,7 +174,7 @@
             <div class="question-card" id="q13" data-answer="b" data-type="single">
                 <div class="question-number">Вопрос 13 (5 баллов)</div>
                 <div class="question-text">Растение Ochna serrulata относится к небольшому семейству цветковых растений Охновые. По мере опыления и развития семян структура цветка с двойным околоцветником видоизменяется, что приводит к развитию плодиков и его придатков, напоминающих Микки Мауса. Какое изменение в структуре цветка произошло в результате опыления?</div>
-                <div class="image-placeholder">📷 Фотографии цветков и плодиков (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Фотографии цветков и плодиков (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q13" id="q13a" value="a"><label for="q13a">Лепестки отгибаются назад</label></div>
                     <div class="option"><input type="radio" name="q13" id="q13b" value="b"><label for="q13b">Клетки чашелистиков накапливают каротиноиды</label></div>
@@ -611,7 +208,7 @@
             <div class="question-card" id="q16" data-answer="b" data-type="single">
                 <div class="question-number">Вопрос 16 (5 баллов)</div>
                 <div class="question-text">На графике представлена зависимость скорости ферментативной реакции от концентрации субстрата. Видно, что при низких концентрациях субстрата скорость реакции увеличивается, но затем достигает плато и практически не изменяется. Какое объяснение лучше всего подходит для этого явления?</div>
-                <div class="image-placeholder">📷 График (см. оригинальный PDF)</div>
+                <div class="image-placeholder">График (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q16" id="q16a" value="a"><label for="q16a">Фермент начинает распадаться из-за высокой концентрации субстрата</label></div>
                     <div class="option"><input type="radio" name="q16" id="q16b" value="b"><label for="q16b">Активные центры фермента насыщены субстратом</label></div>
@@ -623,7 +220,7 @@
             <div class="question-card" id="q17" data-answer="c" data-type="single">
                 <div class="question-number">Вопрос 17 (5 баллов)</div>
                 <div class="question-text">На снимке МРТ представлен головной мозг человека, у которого есть некоторая патология ЦНС. Согласно анамнезу, у пациента отмечены боль в шее, снижение концентрации внимания и памяти, сонливость с возможным прогрессированием до комы, расстройство зрения, нарушение координации, утрата контроля за мочеиспусканием. Предположите, что именно происходит с точки зрения физиологии:</div>
-                <div class="image-placeholder">📷 Снимок МРТ (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Снимок МРТ (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q17" id="q17a" value="a"><label for="q17a">У пациента разрастание мозговой ткани, вероятнее всего глиального происхождения</label></div>
                     <div class="option"><input type="radio" name="q17" id="q17b" value="b"><label for="q17b">Нарушение проводящих путей от головного мозга к спинному</label></div>
@@ -646,7 +243,7 @@
             <div class="question-card" id="q19" data-answer="c" data-type="single">
                 <div class="question-number">Вопрос 19 (5 баллов)</div>
                 <div class="question-text">Яд скорпиона воздействует на работу нервной системы. При добавлении токсина к неостриарному холинергическому нейрону можно обнаружить очевидное изменение профиля измеряемого потенциала действия. На какой ток влияет данный токсин?</div>
-                <div class="image-placeholder">📷 Графики потенциала действия (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Графики потенциала действия (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q19" id="q19a" value="a"><label for="q19a">INa</label></div>
                     <div class="option"><input type="radio" name="q19" id="q19b" value="b"><label for="q19b">ICa</label></div>
@@ -702,7 +299,7 @@
             <div class="question-card" id="q24" data-answer="a" data-type="single">
                 <div class="question-number">Вопрос 24 (5 баллов)</div>
                 <div class="question-text">Интегрируя эволюционные, палеонтологические и палеогеографические данные, можно получать информацию о направлении видообразования и траектории расселения растений в прошлом. На карте отмечено положение находок ископаемых останков пяти видов мезокипариса из семейства Кипарисовые. Изучите обе карты и предположите, какое филогенетическое дерево лучше всего подходит для описания путей эволюции видов мезокипариса:</div>
-                <div class="image-placeholder">📷 Карты и деревья (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Карты и деревья (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q24" id="q24a" value="a"><label for="q24a">Вариант А</label></div>
                     <div class="option"><input type="radio" name="q24" id="q24b" value="b"><label for="q24b">Вариант Б</label></div>
@@ -714,7 +311,7 @@
             <div class="question-card" id="q25" data-answer="b" data-type="single">
                 <div class="question-number">Вопрос 25 (5 баллов)</div>
                 <div class="question-text">В хлоропласте высших растений встречается большое количество молекул разной химической природы. Вне зависимости от путей синтеза и класса химических соединений молекулы можно разделить на гидрофильные, гидрофобные и амфифильные. Изучите структурные формулы пяти молекул, встречающихся в хлоропласте высших растений, и выберите те, которые можно отнести к группе амфифильных.</div>
-                <div class="image-placeholder">📷 Структурные формулы (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Структурные формулы (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="radio" name="q25" id="q25a" value="a"><label for="q25a">Молекулы 1 и 3</label></div>
                     <div class="option"><input type="radio" name="q25" id="q25b" value="b"><label for="q25b">Молекулы 2 и 4</label></div>
@@ -724,7 +321,7 @@
             </div>
 
             <!-- ЧАСТЬ 2 -->
-            <h2 class="section-title" id="section-part2">📋 Часть 2: Множественный выбор</h2>
+            <h2 class="section-title" id="section-part2">Часть 2: Множественный выбор</h2>
             <span class="section-subtitle">Один или несколько верных ответов. За каждый правильно выбранный и правильно невыбранный ответ — 2 балла. Максимум 10 баллов за задание. Всего: 100 баллов.</span>
 
             <div class="question-card" id="q26" data-answer="a,c,d" data-type="multiple">
@@ -754,7 +351,7 @@
             <div class="question-card" id="q28" data-answer="a,b" data-type="multiple">
                 <div class="question-number">Вопрос 28 (10 баллов)</div>
                 <div class="question-text">Джеральд Даррелл так описывал этих животных: «Спали они обычно на спине, свернувшись в клубок, громко сопя и раздувая при этом большие морщинистые розовые животы...». Рассмотрите изображение части челюсти описанного выше животного и выберите его характеристики.</div>
-                <div class="image-placeholder">📷 Изображение челюсти (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Изображение челюсти (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="checkbox" name="q28" id="q28a" value="a"><label for="q28a">Принадлежит к классу Млекопитающие</label></div>
                     <div class="option"><input type="checkbox" name="q28" id="q28b" value="b"><label for="q28b">Рацион включает в основном насекомых и других беспозвоночных</label></div>
@@ -815,7 +412,7 @@
             <div class="question-card" id="q33" data-answer="a,b,d,e" data-type="multiple">
                 <div class="question-number">Вопрос 33 (10 баллов)</div>
                 <div class="question-text">Для приготовления варений используется множество разных типов плодов. При этом одревесневшие ткани плода часто оставляют в варенье. В случае использования костянок и многокостянок в варенье попадает одревесневший внутренний слой околоплодника (эндокарпий) с семенем. В варенье из многоорешка «косточки» представлены целыми сухими плодиками – орешками. В каких типах варенья можно обнаружить плодики-орешки?</div>
-                <div class="image-placeholder">📷 Фотографии плодов (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Фотографии плодов (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="checkbox" name="q33" id="q33a" value="a"><label for="q33a">Варенье из земляники</label></div>
                     <div class="option"><input type="checkbox" name="q33" id="q33b" value="b"><label for="q33b">Варенье из малины</label></div>
@@ -840,7 +437,7 @@
             <div class="question-card" id="q35" data-answer="b,c,d" data-type="multiple">
                 <div class="question-number">Вопрос 35 (10 баллов)</div>
                 <div class="question-text">В хлоропласте высших растений встречается большое количество молекул разной химической природы. Вне зависимости от путей синтеза и класса химических соединений молекулы можно разделить на гидрофильные, гидрофобные и амфифильные. Выберите те молекулы, которые можно отнести к группе амфифильных.</div>
-                <div class="image-placeholder">📷 Структурные формулы (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Структурные формулы (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="options">
                     <div class="option"><input type="checkbox" name="q35" id="q35a" value="a"><label for="q35a">Глюкоза</label></div>
                     <div class="option"><input type="checkbox" name="q35" id="q35b" value="b"><label for="q35b">Фосфатидилглицерин</label></div>
@@ -851,7 +448,7 @@
             </div>
 
             <!-- ЧАСТЬ 3 -->
-            <h2 class="section-title" id="section-part3">🔄 Часть 3: Задания на соответствие</h2>
+            <h2 class="section-title" id="section-part3">Часть 3: Задания на соответствие</h2>
             <span class="section-subtitle">Установите соответствие. За каждое верное соотнесение — определённый балл.</span>
 
             <div class="question-card" id="q36" data-answer="1:эпистаз,2:кодоминирование,3:плейотропия,4:полимерия,5:цитоплазматическое,6:голандрическое" data-type="matching">
@@ -859,7 +456,7 @@
                 <div class="question-text">Установите соответствие между генетическими явлениями и их примерами.</div>
                 <div class="matching-row" data-correct="эпистаз">
                     <label>1. Окраска шерсти у лабрадоров, когда ген E определяет, проявится ли цвет, закодированный геном B, или же собака будет жёлтого цвета → </label>
-                    <select name="q36_1">
+                    <select name="q36_1" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -871,7 +468,7 @@
                 </div>
                 <div class="matching-row" data-correct="кодоминирование">
                     <label>2. Система групп крови ABO, при которой у людей с генотипом IAIB проявляются одновременно антигены A и B на эритроцитах → </label>
-                    <select name="q36_2">
+                    <select name="q36_2" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -883,7 +480,7 @@
                 </div>
                 <div class="matching-row" data-correct="плейотропия">
                     <label>3. Ген, ответственный за белую окраску и голубые глаза у котов, также вызывает глухоту → </label>
-                    <select name="q36_3">
+                    <select name="q36_3" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -895,7 +492,7 @@
                 </div>
                 <div class="matching-row" data-correct="полимерия">
                     <label>4. Цвет кожи человека, который определяется взаимодействием нескольких генов, влияющих на количество пигмента меланина → </label>
-                    <select name="q36_4">
+                    <select name="q36_4" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -907,7 +504,7 @@
                 </div>
                 <div class="matching-row" data-correct="цитоплазматическое">
                     <label>5. Наследственные заболевания митохондрий, например, синдром Лебера, приводящий к потере зрения, который передаётся только через материнскую линию → </label>
-                    <select name="q36_5">
+                    <select name="q36_5" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -919,7 +516,7 @@
                 </div>
                 <div class="matching-row" data-correct="голандрическое">
                     <label>6. Гипертрихоз ушей у мужчин – наследуемый только по Y-хромосоме признак, передающийся от отца к сыну → </label>
-                    <select name="q36_6">
+                    <select name="q36_6" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="эпистаз">Эпистаз</option>
                         <option value="кодоминирование">Кодоминирование</option>
@@ -936,7 +533,7 @@
                 <div class="question-text">Кровь – это сложная биологическая среда. Установите соответствие между биохимическими компонентами крови и их функциями или характеристиками.</div>
                 <div class="matching-row" data-correct="альбумин">
                     <label>1. Транспортный белок крови, регулирующий онкотическое давление и переносящий низкомолекулярные вещества, такие как гормоны и жирные кислоты → </label>
-                    <select name="q37_1">
+                    <select name="q37_1" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -948,7 +545,7 @@
                 </div>
                 <div class="matching-row" data-correct="фибриноген">
                     <label>2. Белок, участвующий в свёртывании крови путём преобразования в нерастворимую форму при активации каскада коагуляции → </label>
-                    <select name="q37_2">
+                    <select name="q37_2" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -960,7 +557,7 @@
                 </div>
                 <div class="matching-row" data-correct="билирубин">
                     <label>3. Продукт распада гемоглобина, его высокая концентрация в крови наблюдается при заболеваниях печени и гемолизе → </label>
-                    <select name="q37_3">
+                    <select name="q37_3" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -972,7 +569,7 @@
                 </div>
                 <div class="matching-row" data-correct="иммуноглобулин">
                     <label>4. Белок, играющий ключевую роль в гуморальном иммунитете и связывающий антигены → </label>
-                    <select name="q37_4">
+                    <select name="q37_4" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -984,7 +581,7 @@
                 </div>
                 <div class="matching-row" data-correct="гаптоглобин">
                     <label>5. Белок, связывающий свободный гемоглобин в плазме, предотвращая его токсическое воздействие на почки → </label>
-                    <select name="q37_5">
+                    <select name="q37_5" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -996,7 +593,7 @@
                 </div>
                 <div class="matching-row" data-correct="трансферрин">
                     <label>6. Белок, ответственный за транспорт ионов железа в крови, необходимый для синтеза гемоглобина → </label>
-                    <select name="q37_6">
+                    <select name="q37_6" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="альбумин">Альбумин</option>
                         <option value="фибриноген">Фибриноген</option>
@@ -1013,7 +610,7 @@
                 <div class="question-text">Естественный отбор – это основной механизм эволюции. Установите соответствие между типами естественного отбора и их примерами.</div>
                 <div class="matching-row" data-correct="движущий">
                     <label>1. Среди бактерий, подвергающихся воздействию антибиотиков, со временем выживают и размножаются только те, у которых развилась лекарственная устойчивость → </label>
-                    <select name="q38_1">
+                    <select name="q38_1" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1025,7 +622,7 @@
                 </div>
                 <div class="matching-row" data-correct="дизруптивный">
                     <label>2. У популяции птиц, питающихся либо мелкими, либо крупными семенами, клювы среднего размера становятся бесполезными → </label>
-                    <select name="q38_2">
+                    <select name="q38_2" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1037,7 +634,7 @@
                 </div>
                 <div class="matching-row" data-correct="зависимый">
                     <label>3. У хищников вырабатывается «охотничий рефлекс» на наиболее распространённую окраску жертвы, поэтому у животных с редкой расцветкой выше шансы выжить → </label>
-                    <select name="q38_3">
+                    <select name="q38_3" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1049,7 +646,7 @@
                 </div>
                 <div class="matching-row" data-correct="групповой">
                     <label>4. У социальных насекомых наблюдается альтруистическое поведение → </label>
-                    <select name="q38_4">
+                    <select name="q38_4" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1061,7 +658,7 @@
                 </div>
                 <div class="matching-row" data-correct="стабилизирующий">
                     <label>5. У новорождённых слишком маленькая или слишком большая масса тела повышает риск смертности → </label>
-                    <select name="q38_5">
+                    <select name="q38_5" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1073,7 +670,7 @@
                 </div>
                 <div class="matching-row" data-correct="половой">
                     <label>6. У павлинов самцы с самыми большими и яркими хвостами чаще привлекают самок несмотря на то, что длинный хвост может мешать полёту → </label>
-                    <select name="q38_6">
+                    <select name="q38_6" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="движущий">Движущий (направленный) отбор</option>
                         <option value="дизруптивный">Дизруптивный (разрывающий) отбор</option>
@@ -1090,7 +687,7 @@
                 <div class="question-text">Установите соответствие между задачей и методом молекулярной биологии, который лучше всего подходит для её выполнения.</div>
                 <div class="matching-row" data-correct="пцр">
                     <label>1. Определение наличия вируса SARS-CoV-2 в образце мазка из носоглотки → </label>
-                    <select name="q39_1">
+                    <select name="q39_1" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1100,7 +697,7 @@
                 </div>
                 <div class="matching-row" data-correct="секвенирование">
                     <label>2. Выявление точечных мутаций в гене BRCA1 у пациентов с подозрением на наследственный рак молочной железы → </label>
-                    <select name="q39_2">
+                    <select name="q39_2" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1110,7 +707,7 @@
                 </div>
                 <div class="matching-row" data-correct="электрофорез">
                     <label>3. Определение размера ДНК для проверки успешности клонирования гена → </label>
-                    <select name="q39_3">
+                    <select name="q39_3" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1120,7 +717,7 @@
                 </div>
                 <div class="matching-row" data-correct="стр-анализ">
                     <label>4. Быстрое и относительно дешёвое выявление отцовства путём сравнения специфических коротких тандемных повторов (STR) в ДНК ребёнка и предполагаемого отца → </label>
-                    <select name="q39_4">
+                    <select name="q39_4" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1130,7 +727,7 @@
                 </div>
                 <div class="matching-row" data-correct="секвенирование">
                     <label>5. Расшифровка полного генома бактерии для изучения новых механизмов антибиотикорезистентности → </label>
-                    <select name="q39_5">
+                    <select name="q39_5" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1140,7 +737,7 @@
                 </div>
                 <div class="matching-row" data-correct="пцр">
                     <label>6. Получение большого количества копий гена для их последующей вставки в плазмиду → </label>
-                    <select name="q39_6">
+                    <select name="q39_6" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="электрофорез">Электрофорез</option>
                         <option value="секвенирование">Секвенирование</option>
@@ -1153,10 +750,10 @@
             <div class="question-card" id="q40" data-answer="1:спорофит,2:гаметофит,3:спорофит,4:гаметофит,5:спорофит,6:спорофит" data-type="matching">
                 <div class="question-number">Вопрос 40 (12 баллов)</div>
                 <div class="question-text">Жизненный цикл высших растений происходит с чередованием диплоидного и гаплоидного поколений. Установите соответствие между изображениями фрагментов или целых организмов и стадиями жизненного цикла.</div>
-                <div class="image-placeholder">📷 Изображения организмов А-Е (см. оригинальный PDF)</div>
+                <div class="image-placeholder">Изображения организмов А-Е (см. оригинальный PDF)<a href="files/olympiads/olympiad_10-11_tasks.pdf" target="_blank" rel="noopener">Открыть иллюстрации в PDF ↗︎</a></div>
                 <div class="matching-row" data-correct="спорофит">
                     <label>1. Изображение А → </label>
-                    <select name="q40_1">
+                    <select name="q40_1" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1164,7 +761,7 @@
                 </div>
                 <div class="matching-row" data-correct="гаметофит">
                     <label>2. Изображение Б → </label>
-                    <select name="q40_2">
+                    <select name="q40_2" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1172,7 +769,7 @@
                 </div>
                 <div class="matching-row" data-correct="спорофит">
                     <label>3. Изображение В → </label>
-                    <select name="q40_3">
+                    <select name="q40_3" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1180,7 +777,7 @@
                 </div>
                 <div class="matching-row" data-correct="гаметофит">
                     <label>4. Изображение Г → </label>
-                    <select name="q40_4">
+                    <select name="q40_4" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1188,7 +785,7 @@
                 </div>
                 <div class="matching-row" data-correct="спорофит">
                     <label>5. Изображение Д → </label>
-                    <select name="q40_5">
+                    <select name="q40_5" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1196,7 +793,7 @@
                 </div>
                 <div class="matching-row" data-correct="спорофит">
                     <label>6. Изображение Е → </label>
-                    <select name="q40_6">
+                    <select name="q40_6" aria-label="Ответ в задании на соответствие">
                         <option value="">Выберите...</option>
                         <option value="спорофит">Спорофит</option>
                         <option value="гаметофит">Гаметофит</option>
@@ -1205,7 +802,7 @@
             </div>
 
             <!-- ЧАСТЬ 4 -->
-            <h2 class="section-title" id="section-part4">🔢 Часть 4: Количественные задачи</h2>
+            <h2 class="section-title" id="section-part4">Часть 4: Количественные задачи</h2>
             <span class="section-subtitle">Решите задачи. За каждый верный ответ — 15 баллов. Всего: 30 баллов.</span>
 
             <div class="question-card" id="q41" data-answer="173" data-type="single">
@@ -1231,20 +828,20 @@
             </div>
 
             <!-- Кнопки управления -->
-            <button class="check-btn" id="checkBtn" onclick="checkAnswers()">✓ Проверить ответы</button>
+            <button class="check-btn" id="checkBtn" onclick="checkAnswers()">Проверить ответы</button>
 
             <!-- Результаты -->
             <div class="results" id="results">
-                <h3>📊 Результаты проверки</h3>
+                <h3>Результаты проверки</h3>
                 <div class="score" id="score">0 / 358</div>
                 <div class="score-details" id="details"></div>
-                <button class="reset-btn" onclick="resetTest()">🔄 Пройти ещё раз</button>
+                <button class="reset-btn" onclick="resetTest()">Пройти ещё раз</button>
             </div>
 
             <!-- Раздел с правильными ответами (скрыт по умолчанию) -->
             <div class="answers-section" id="answersSection">
-                <h3>✅ Правильные ответы</h3>
-                
+                <h3>Правильные ответы</h3>
+
                 <div class="answer-block">
                     <h4>Часть 1: Тестовые задания (по 5 баллов)</h4>
                     <p><strong>1.</strong> <span class="correct-answer">Дивергентная схема с тремя доменами</span></p>
@@ -1307,12 +904,12 @@
             <!-- Скачать документы (В КОНЦЕ) -->
             <div class="download-banner">
                 <div>
-                    <h3>📥 Скачать оригинальные документы</h3>
-                    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.3rem;">Официальные материалы олимпиады 2025 года</p>
+                    <h3>Скачать оригинальные документы</h3>
+                    <p>Официальные материалы олимпиады 2025 года</p>
                 </div>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="files/olympiads/olympiad_10-11_tasks.pdf" class="btn-download" target="_blank">📄 Задания (PDF)</a>
-                    <a href="files/olympiads/olympiad_10-11_answers.pdf" class="btn-download" target="_blank">✅ Ответы (PDF)</a>
+                <div>
+                    <a href="files/olympiads/olympiad_10-11_tasks.pdf" class="btn-download" target="_blank" rel="noopener">Задания (PDF)</a>
+                    <a href="files/olympiads/olympiad_10-11_answers.pdf" class="btn-download" target="_blank" rel="noopener">Ответы (PDF)</a>
                 </div>
             </div>
 
@@ -1320,10 +917,10 @@
 
         <!-- Боковая навигация -->
         <aside class="side-nav">
-            <h3>📑 Навигация</h3>
-            
+            <button type="button" class="side-toggle" aria-expanded="false">Оглавление раздела ↓</button><h3>Навигация</h3>
+
             <div class="nav-section">
-                <h4>⚙️ Настройки</h4>
+                <h4>Настройки</h4>
                 <ul>
                     <li><a href="#mode-switcher" class="nav-link" onclick="document.querySelector('.mode-switcher').scrollIntoView({behavior: 'smooth'}); return false;">Режим проверки</a></li>
                 </ul>
@@ -1368,34 +965,24 @@
             </div>
 
             <div class="nav-section">
-                <h4>📊 Результаты</h4>
+                <h4>Результаты</h4>
                 <ul>
                     <li><a href="#results" class="nav-link">Мои результаты</a></li>
                 </ul>
             </div>
 
             <div class="nav-section">
-                <h4>✅ Ответы</h4>
+                <h4>Ответы</h4>
                 <ul>
                     <li><a href="#answersSection" class="nav-link">Правильные ответы</a></li>
                 </ul>
             </div>
         </aside>
-    </div>
-
-    <!-- Кнопка "Вверх" -->
-    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="Наверх">
-        <svg viewBox="0 0 24 24">
-            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+    </div><button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="Наверх">
+        <svg viewbox="0 0 24 24">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path>
         </svg>
-    </button>
-
-    <footer>
-        <p>© 2026 Ресурсный центр «Биология» | Даниленко А.А.</p>
-        <p>Email: zz999an@yandex.by | г. Хойники, школа №3</p>
-    </footer>
-
-    <script>
+    </button></div></main><script>
         let currentMode = 'instant';
         const TOTAL_QUESTIONS = 42;
 
@@ -1488,7 +1075,7 @@
             currentMode = mode;
             document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelector(`.mode-btn[data-mode="${mode}"]`).classList.add('active');
-            
+
             const checkBtn = document.getElementById('checkBtn');
             const answersSection = document.getElementById('answersSection');
             if (mode === 'instant') {
@@ -1579,7 +1166,7 @@
                     row.classList.remove('correct', 'incorrect');
                     if (this.value === correct) row.classList.add('correct');
                     else if (this.value !== '') row.classList.add('incorrect');
-                    
+
                     const allRows = card.querySelectorAll('.matching-row');
                     let correctMatches = 0, answeredCount = 0;
                     allRows.forEach(r => {
@@ -1673,7 +1260,7 @@
                 selected.forEach(ans => { if (correctAnswers.includes(ans)) correct++; else incorrect++; });
                 correctAnswers.forEach(ans => { if (!selected.includes(ans)) incorrect++; });
                 part2Score += Math.max(0, (correct - incorrect) * 2);
-                
+
                 const navLink = document.querySelector(`.nav-link[href="#q${i}"]`);
                 if (navLink) {
                     const score = Math.max(0, (correct - incorrect) * 2);
@@ -1695,13 +1282,13 @@
                     const correct = row.dataset.correct;
                     const select = row.querySelector('select');
                     row.classList.remove('correct', 'incorrect');
-                    if (select.value === correct) { row.classList.add('correct'); correctMatches++; } 
+                    if (select.value === correct) { row.classList.add('correct'); correctMatches++; }
                     else if (select.value !== '') { row.classList.add('incorrect'); }
                 });
-                
+
                 let pointsPerMatch = 3;
                 if (qNum === 38 || qNum === 40) pointsPerMatch = 2;
-                
+
                 part3Score += correctMatches * pointsPerMatch;
 
                 const navLink = document.querySelector(`.nav-link[href="#q${qNum}"]`);
@@ -1782,6 +1369,4 @@
         }
 
         updateProgress();
-    </script>
-</body>
-</html>
+    </script><footer class="atlas-foot"><div class="wrap footbox"><div><a class="wordmark" href="index.html"><span class="seal" aria-hidden="true"></span>Биология</a><p>Районный ресурсный центр · Даниленко А. А.</p></div><nav class="footnav" aria-label="Дополнительное меню"><a href="index.html#about">О центре</a><a href="index.html#sections">Разделы</a><a href="programma.html">Программа</a><a href="plan.html">План занятий</a><a href="https://hnksh3hoyniki.by/">Сайт школы ↗︎</a><a href="https://ygud2962.github.io/chemistry-site/index.html">Центр химии ↗︎</a></nav></div></footer><dialog class="lookup" aria-labelledby="lookup-title"><div><div class="lookup-head"><h2 id="lookup-title">Найти в атласе</h2><button type="button" class="smallbutton close-lookup" aria-label="Закрыть поиск">Закрыть</button></div><input aria-label="Тема, материал или занятие" type="search" placeholder="Например: водоросли" autocomplete="off"><p class="lookup-count" aria-live="polite"></p><div class="lookup-items"></div></div></dialog></body></html>

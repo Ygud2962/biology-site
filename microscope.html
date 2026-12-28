@@ -1,16 +1,5 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1611" />
-<title>Виртуальный микроскоп — Ресурсный центр «Биология»</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081e19"><title>Виртуальный микроскоп · Биология | СШ № 3, Хойники</title><meta name="description" content="Учебная модель микроскопа: выберите препарат, настройте увеличение, свет и фокус."><style>
 :root{
   --bg:#0b1611;
   --panel:rgba(15,31,24,.9);
@@ -675,49 +664,40 @@ body::before{
   .slide-name{font-size:15px}
   .knob-label{font-size:13px}
 }
-</style>
-</head>
-<body>
-
-<div class="top-bar">
-  <a href="index.html" class="back-link">← На главную</a>
-  <div class="brand">Биология · Микроскоп</div>
-</div>
-
-<div class="stage">
+</style><link rel="stylesheet" href="assets/atlas.css"><script defer src="assets/atlas-index.js"></script><script defer src="assets/atlas.js"></script><noscript><style>@media(max-width:680px){.mast-inner{height:auto;min-height:65px;flex-wrap:wrap;padding-block:8px}.mast-nav{position:static;display:flex;flex-wrap:wrap;background:transparent;padding:0;border:0;gap:8px 11px}.mast-nav a{line-height:28px}}.menu-open,.search-open,.toolbox,.save,.side-toggle{display:none!important}.side-nav .nav-section{display:block!important}</style></noscript></head><body class="scope"><a class="skip" href="#main">К содержанию</a><header class="mast"><div class="mast-inner"><a href="index.html" class="wordmark" aria-label="Биология: на главную"><span class="seal" aria-hidden="true"></span>Биология</a><button class="menu-open" aria-expanded="false" aria-controls="top-nav" type="button">Меню</button><nav id="top-nav" class="mast-nav" aria-label="Главное меню"><a href="index.html">Атлас</a><a href="materials.html" aria-current="page">Библиотека</a><a href="olimpiads.html">Олимпиады</a><a href="contacts.html">Контакты</a></nav><button class="search-open" type="button" aria-label="Поиск по атласу" title="Поиск по атласу" aria-haspopup="dialog"><span class="search-glyph" aria-hidden="true"></span></button></div></header><main id="main"><section class="section-hero"><div class="wrap"><nav class="crumbs" aria-label="Путь по сайту"><a href="index.html">Атлас</a> <span aria-hidden="true">/</span> <a href="materials.html">Библиотека</a> <span aria-hidden="true">/</span> Виртуальный микроскоп</nav><span class="eyebrow">Микролаборатория</span><h1>Виртуальный микроскоп</h1><p>Учебная модель микроскопа: выберите препарат, настройте увеличение, свет и фокус.</p></div></section><div class="stage">
 
   <div class="slides-panel">
     <div class="slides-title">— Препараты —</div>
-    <button class="slide active" data-specimen="onion">
-      <div class="slide-icon">🧅</div>
+    <button class="slide active" data-specimen="onion" aria-pressed="true">
+      <div class="slide-icon" aria-hidden="true">🧅</div>
       <div class="slide-text">
         <div class="slide-name">Клетки лука</div>
         <div class="slide-sub">Растительная ткань</div>
       </div>
     </button>
-    <button class="slide" data-specimen="blood">
-      <div class="slide-icon">🩸</div>
+    <button class="slide" data-specimen="blood" aria-pressed="false">
+      <div class="slide-icon" aria-hidden="true">🩸</div>
       <div class="slide-text">
         <div class="slide-name">Кровь человека</div>
         <div class="slide-sub">Соединительная ткань</div>
       </div>
     </button>
-    <button class="slide" data-specimen="leaf">
-      <div class="slide-icon">🍃</div>
+    <button class="slide" data-specimen="leaf" aria-pressed="false">
+      <div class="slide-icon" aria-hidden="true">🍃</div>
       <div class="slide-text">
         <div class="slide-name">Лист элодеи</div>
         <div class="slide-sub">Циклоз в реальном времени</div>
       </div>
     </button>
-    <button class="slide" data-specimen="infusoria">
-      <div class="slide-icon">🦠</div>
+    <button class="slide" data-specimen="infusoria" aria-pressed="false">
+      <div class="slide-icon" aria-hidden="true">🦠</div>
       <div class="slide-text">
         <div class="slide-name">Инфузория</div>
         <div class="slide-sub">Одноклеточный организм</div>
       </div>
     </button>
-    <button class="slide" data-specimen="bacteria">
-      <div class="slide-icon">🧫</div>
+    <button class="slide" data-specimen="bacteria" aria-pressed="false">
+      <div class="slide-icon" aria-hidden="true">🧫</div>
       <div class="slide-text">
         <div class="slide-name">Бактерии</div>
         <div class="slide-sub">Прокариотические клетки</div>
@@ -745,21 +725,21 @@ body::before{
       <div class="knob-row">
         <span class="knob-label">Зум</span>
         <div class="knob">
-          <input type="range" id="zoomRange" min="40" max="400" value="400" step="10" />
+          <input type="range" id="zoomRange" min="40" max="400" value="400" step="10" aria-label="Увеличение">
         </div>
         <span class="knob-val" id="zoomVal">×400</span>
       </div>
       <div class="knob-row">
         <span class="knob-label">Фокус</span>
         <div class="knob">
-          <input type="range" id="focusRange" min="0" max="100" value="100" />
+          <input type="range" id="focusRange" min="0" max="100" value="100" aria-label="Фокус">
         </div>
         <span class="knob-val" id="focusVal">100%</span>
       </div>
       <div class="knob-row">
         <span class="knob-label">Свет</span>
         <div class="knob">
-          <input type="range" id="lightRange" min="30" max="150" value="90" />
+          <input type="range" id="lightRange" min="30" max="150" value="90" aria-label="Освещение">
         </div>
         <span class="knob-val" id="lightVal">90%</span>
       </div>
@@ -790,9 +770,7 @@ body::before{
       </div>
     </div>
   </div>
-</div>
-
-<script>
+</div></main><script>
 (function(){
   const canvas = document.getElementById('cellCanvas');
   const eyepiece = document.getElementById('eyepiece');
@@ -1582,6 +1560,4 @@ body::before{
   }, 500);
 
 })();
-</script>
-</body>
-</html>
+</script><footer class="atlas-foot"><div class="wrap footbox"><div><a class="wordmark" href="index.html"><span class="seal" aria-hidden="true"></span>Биология</a><p>Районный ресурсный центр · Даниленко А. А.</p></div><nav class="footnav" aria-label="Дополнительное меню"><a href="index.html#about">О центре</a><a href="index.html#sections">Разделы</a><a href="programma.html">Программа</a><a href="plan.html">План занятий</a><a href="https://hnksh3hoyniki.by/">Сайт школы ↗︎</a><a href="https://ygud2962.github.io/chemistry-site/index.html">Центр химии ↗︎</a></nav></div></footer><dialog class="lookup" aria-labelledby="lookup-title"><div><div class="lookup-head"><h2 id="lookup-title">Найти в атласе</h2><button type="button" class="smallbutton close-lookup" aria-label="Закрыть поиск">Закрыть</button></div><input aria-label="Тема, материал или занятие" type="search" placeholder="Например: водоросли" autocomplete="off"><p class="lookup-count" aria-live="polite"></p><div class="lookup-items"></div></div></dialog></body></html>
