@@ -2,7 +2,9 @@
 (() => {
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const txt=s=>(s||'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+const txt=s=>String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+const rootWord=x=>/^[а-я]{5,}$/u.test(x)?x.replace(/(иями|ями|ами|ией|ией|его|ого|ими|ыми|ую|юю|ая|яя|ое|ее|ые|ие|ий|ый|ой|ах|ях|ов|ев|ам|ям|ом|ем|ия|ии|ью|а|я|ы|и|е|у|ю)$/u,''):x;
+const matchesWord=(hay,x)=>hay.includes(x)||(rootWord(x).length>=4&&rootWord(x)!==x&&hay.includes(rootWord(x)));
 const make=(tag,cl,word)=>{const e=document.createElement(tag); if(cl)e.className=cl;if(word)e.textContent=word;return e};
 const menu=$('.menu-open'), nav=$('#top-nav');
 const closeMenu=()=>{nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false')};
@@ -12,7 +14,7 @@ const seen=new Map; (window.atlasIndex||[]).forEach(row=>seen.set(row[1],row));
 const all=[...seen.values()],dialog=$('.lookup'),open=$('.search-open'),input=$('.lookup input'),results=$('.lookup-items'),summary=$('.lookup-count');
 function query() {
  const terms=txt(input.value).split(/\s+/).filter(Boolean);
- const matches=all.map(row=>{const [t,u,g,d]=row,name=txt(t),meta=txt(g+' '+d);return [row,terms.every(x=>(name+' '+meta).includes(x))?terms.reduce((n,x)=>n+(name.startsWith(x)?6:name.includes(x)?3:1),0):-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
+ const matches=all.map(row=>{const [t,u,g,d]=row,name=txt(t),meta=txt(g+' '+d);return [row,terms.every(x=>matchesWord(name+' '+meta,x))?terms.reduce((n,x)=>n+(name.startsWith(x)?8:name.includes(x)?5:matchesWord(name,x)?3:1),0):-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
  const list=terms.length?matches.slice(0,35):matches.slice(0,8);
  results.replaceChildren(...list.map(([[title,url,group]])=>{const a=make('a');a.href=url;a.append(make('small','',group),document.createTextNode(title));return a}));
  summary.textContent=!terms.length?'Разделы и подсказки. Можно искать по названию и описанию.':!matches.length?'Совпадений нет. Попробуйте другое слово.':matches.length>35?'Найдено: '+matches.length+'. Показаны первые 35.':'Найдено: '+matches.length;
@@ -30,7 +32,7 @@ const kinds={lesson:'.lesson-card',topic:'.program-blocks .topic-card',material:
 const cards=tools?$$(kinds[tools.dataset.kind]):[];
 function filter(){
  if(!tools)return;let n=0;const terms=txt(field.value).split(/\s+/).filter(Boolean);
- for(const card of cards){const id=$('[data-save]',card)?.dataset.save; card.hidden=!(terms.every(w=>txt(card.textContent).includes(w))&&(!onlySaved||saved.has(id)));if(!card.hidden)n++}
+ for(const card of cards){const id=$('[data-save]',card)?.dataset.save; card.hidden=!(terms.every(w=>matchesWord(txt(card.textContent),w))&&(!onlySaved||saved.has(id)));if(!card.hidden)n++}
  count.textContent=(n?'Показано: ':'Ничего не найдено. ')+n+' из '+cards.length;
  $$('.months-section,.material-list,.program-blocks .topics-grid').forEach(section=>{
   const cs=cards.filter(c=>section.contains(c));if(!cs.length)return;const hide=cs.every(c=>c.hidden);section.hidden=hide;
