@@ -168,3 +168,134 @@ button,input,textarea,select,option{font-family:var(--science-text)!important}
 @media(min-width:761px){:is(.ex-brand small,.brand small,.mentor small,.ex-guide small,.base-title,.notation){font-size:10px}}
 @media(min-width:365px) and (max-width:760px){:is(.ex-brand small,.brand small,.mentor small,.ex-guide small,.base-title,.notation){font-size:9px!important}.mentor b,.ex-guide strong{font-size:12px}}
 @media(max-width:364px){:is(.base-title,.brand small){font-size:9px!important}}
+
+/* Unified typography: both resource centres use one Manrope family and the same
+   role-based scale. Accent colour remains; display serifs and decorative italic do not. */
+:root{
+ --science-display:var(--science-text);
+ --ex-serif:var(--science-text);
+ --ex-sans:var(--science-text);
+ --u-h1:clamp(34px,4.3vw,60px);
+ --u-h2:clamp(28px,3vw,40px);
+ --u-h3:clamp(20px,2vw,26px);
+ --u-h4:18px;
+ --u-body:16px;
+ --u-meta:12px;
+}
+html body,html body :not(svg,svg *),html body svg :is(text,tspan){font-family:var(--science-text)!important}
+html body{font-size:var(--u-body);line-height:1.6;letter-spacing:normal}
+html body :is(h1,h2,h3,h4,h5,h6){font-style:normal!important;font-weight:700!important;overflow-wrap:break-word;text-wrap:pretty}
+html body h1{font-size:var(--u-h1)!important;line-height:1.12!important;letter-spacing:-.03em!important}
+html body h2{font-size:var(--u-h2)!important;line-height:1.2!important;letter-spacing:-.025em!important}
+html body h3{font-size:var(--u-h3)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body :is(h4,h5,h6){font-size:var(--u-h4)!important;line-height:1.38!important;letter-spacing:-.01em!important}
+html body :is(h1,h2,h3,h4,h5,h6) :is(em,i,strong,b,span){font-size:inherit!important;font-style:normal!important;font-weight:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+html body :is(.ex-brand,.station .brand){font-size:28px!important;line-height:1.13!important;font-weight:700!important;letter-spacing:-.035em!important}
+html body :is(.brand small,.ex-brand small,.mentor small,.ex-guide small){font-size:11px!important;font-weight:700!important;letter-spacing:.015em!important;line-height:1.4!important}
+html body :is(.mentor b,.ex-guide){font-size:14px!important;line-height:1.35!important;font-weight:700!important}
+html body .ex-foot-name{font-size:var(--u-h3)!important;line-height:1.28!important;font-weight:700!important;letter-spacing:-.025em!important}
+html body :is(.base-title,.notation,.eyebrow,.sheet-kicker,.ex-journal .ex-label,.ex-foot-label){font-size:var(--u-meta)!important;line-height:1.42!important;font-weight:700!important;letter-spacing:.085em!important}
+html body :is(.flag b,.ex-home .ex-portrait figcaption span,.ex-home .ex-rows small){font-weight:700;font-size:11px!important;font-variant-numeric:tabular-nums}
+html body .station :is(.counter,.latin span,.base footer){font-size:12px!important;letter-spacing:0!important}
+html body .station .latin i{font-size:23px!important;font-style:italic;font-weight:400;line-height:1.25}
+html body :is(.ex-dock a,.station .dock a){font-size:14px!important;line-height:1.28!important;font-weight:700!important;letter-spacing:0!important}
+html body .station .intro h1{margin:12px 0 11px}
+html body .station .intro .sub{font-size:var(--u-body)!important;line-height:1.6!important}
+html body .station .flag{font-size:13px!important}
+html body .station .brand small{display:block}
+html body.ex-home :is(.ex-journal h2,.ex-mentor h2){font-size:var(--u-h2)!important;line-height:1.2!important;letter-spacing:-.025em!important;margin-bottom:18px}
+html body.ex-home .ex-journal p:not(.ex-label){font-size:var(--u-body)!important;line-height:1.65!important}
+html body.ex-home .ex-rows span,html body.ex-reading .fg-row strong{font-weight:700!important;font-size:var(--u-h3)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body.ex-home .ex-rows span{overflow-wrap:break-word;min-width:0}
+html body.ex-home .ex-mentor .ex-mentor-copy{min-width:0}
+html body.ex-home .ex-j-actions a{font-size:14px!important;font-weight:700}
+html body.ex-home .ex-portrait figcaption{font-size:11px!important}
+html body :is(.lookup h2,#detail .sheet h2){font-size:clamp(24px,2.2vw,30px)!important;line-height:1.25!important;letter-spacing:-.02em!important}
+html body .lookup-items small,html body #detail .loupe figcaption{font-size:11px!important}
+html body #detail .sheet p:not(.sheet-kicker){font-size:16px!important;line-height:1.62!important}
+html body #detail .sheet .portrait{width:78px;height:78px;margin-block:0 9px}
+html body.ex-reading .section-hero .wrap h1{max-width:960px;line-height:1.12!important}
+html body.ex-reading .section-hero .wrap p{font-size:var(--u-body)!important;line-height:1.58!important}
+html body.ex-reading :is(.material-desc,.lesson-content p,.question-text,.block-subtitle,.contact-card p,.schedule-card p){font-size:var(--u-body)!important;line-height:1.6!important}
+html body.ex-reading :is(.material-title,.lesson-title,.topic-content h3,.fg-grade h2,.contact-card h3,.schedule-card h3){font-size:var(--u-h3)!important;line-height:1.35!important;letter-spacing:-.015em!important}
+html body.ex-reading :is(.fg-row small,.material-tag,.lesson-date,.lesson-hours,.lesson-meta,.topic-hours,.toolbox output){font-size:var(--u-meta)!important;line-height:1.45!important}
+html body.ex-reading :is(.btn,.smallbutton,.mode-btn,.side-nav a,.question-card label){font-size:14px!important;line-height:1.42!important}
+html body.ex-reading .ex-teacher-lead strong{font-size:var(--u-h4)!important;line-height:1.4!important;letter-spacing:-.01em!important;font-weight:700!important}
+html body.ex-reading .ex-teacher-lead :is(small,em){font-size:11px!important;line-height:1.35!important;font-style:normal!important}
+html body.ex-reading .fg-grade h2,html body.ex-reading .download-banner h3{margin-block:0 7px}
+html body.ex-reading :is(.btn,.smallbutton,.material-actions,.mode-buttons){white-space:normal}
+html body.ex-lab :is(.ah-copy,.lab-plate-label,.ca-inspect,.ha-console,.bg-guide,.bot-detail,.vt-key,.inspector,.secthead,.modelcontrols,.note,.journal,.labnext,.tooltray) h2{font-size:var(--u-h3)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body.ex-lab :is(.ca-info,.ha-console,.bg-guide,.bot-detail,.vt-key) h3{font-size:var(--u-h4)!important;line-height:1.35!important}
+html body.ex-lab .lab-atlas-entrance strong{font-size:var(--u-h3)!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.015em!important}
+html body.ex-lab :is(.bg-overline,.vt-kicker,.bot-kicker,.ca-kicker,.ha-kicker,.ah-kicker,.ex-notehint,.ex-tag){font-size:11px!important;line-height:1.42!important;letter-spacing:.07em!important}
+html body.ex-lab :is(.ah-copy p,.ex-hubcopy>p:not(.eyebrow),.ah-hero p,.bg-hint,.vt-intro p,.bot-note p,.ha-note p){font-size:var(--u-body)!important;line-height:1.58!important}
+html body #main .ws-cover h1{font-size:var(--u-h1)!important;line-height:1.12!important;letter-spacing:-.03em!important}
+html body #main :is(.ws-cathead h2,.ws-config h1,.bl-theory-hero h1,.bl-stats h1,.bl-result h1,.bl-teacher h1){font-size:var(--u-h2)!important;line-height:1.2!important;letter-spacing:-.025em!important}
+html body #main :is(.bl-question h2,.bl-rail-card h2,.bl-review h2,.ws-rt h3,.bl-mastery .bl-section-head h2){font-size:var(--u-h3)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body #main .bl-theory-content h2{font-size:var(--u-h2)!important;line-height:1.2!important;letter-spacing:-.025em!important}
+html body #main :is(.ws-plate figcaption,.xp-caption){font-size:14px!important;font-style:normal!important;font-weight:400!important;line-height:1.55!important}
+html body #main :is(.ws-eyebrow,.bl-kicker,.bl-label){font-size:11px!important;letter-spacing:.07em!important;line-height:1.45!important}
+html body #main :is(.bl-theory-content p,.bl-question p){font-size:var(--u-body)!important;line-height:1.6!important}
+html body #main .bl-daily .bl-daily-num{font-size:var(--u-h2)!important;line-height:1.2!important;font-weight:700!important}
+@media(max-width:720px){
+ html body :is(.ex-brand,.station .brand){font-size:24px!important;letter-spacing:-.04em!important}
+ html body :is(.brand small,.ex-brand small,.mentor small,.ex-guide small){font-size:10px!important}
+ html body :is(.mentor b,.ex-guide){font-size:12px!important}
+ html body .station .intro .sub{font-size:14px!important}
+ html body .station .intro h1{font-size:var(--u-h1)!important;line-height:1.12!important;letter-spacing:-.03em!important;margin:12px 0 9px}
+ html body .station :is(.counter,.base footer,.notation,.base-title,.eyebrow,.latin span){font-size:10px!important;letter-spacing:.02em!important}
+ html body .station .latin i{font-size:20px!important}
+ html body .station .dock a{font-size:13px!important}
+ html body .ex-dock a{font-size:11px!important;line-height:1.15!important;letter-spacing:-.015em!important}
+ html body .station .flag{font-size:12px!important}
+ html body.ex-home .ex-portrait figcaption{font-size:11px!important}
+ html body.ex-home .ex-journal p:not(.ex-label){font-size:var(--u-body)!important}
+ html body.ex-home .ex-journal .ex-label{font-size:11px!important}
+ html body.ex-reading :is(.btn,.smallbutton,.mode-btn,.side-nav a){font-size:13px!important}
+}
+@media(max-width:480px){
+ html body.ex-home .ex-mentor .ex-j-inner{grid-template-columns:minmax(0,1fr);gap:22px}
+ html body.ex-home .ex-mentor .ex-portrait{max-width:185px;justify-self:start}
+ html body.ex-home .ex-mentor .ex-metadata{display:flex;gap:6px 12px}
+}
+@media(max-width:364px){
+ html body .station .brand{font-size:21px!important;gap:5px}
+ html body .station .brand small{font-size:9px!important}
+ html body .station .mentor b{font-size:11px!important}
+ html body .station .mentor small{font-size:9px!important}
+ html body .station .mentor img{width:32px;height:32px}
+ html body .station .dock a{font-size:12px!important}
+ html body .station .flag{font-size:11px!important}
+ html body .station .fieldnotes .notation{font-size:9px!important}
+ html body .station .counter{font-size:10px!important}
+ html body .ex-dock a{font-size:10px!important}
+}
+@media print{html body :is(h1,h2,h3,h4,h5,h6){break-after:avoid-page}}
+/* Narrow floating dock: give longer Russian labels their own space, so words
+   do not run into the neighbouring destinations at 320 or 390 pixels. */
+@media(max-width:630px){
+ html body:is(.ex-home,.ex-site) .ex-dock{display:grid;grid-template-columns:.9fr 1.3fr 1.18fr .82fr}
+ html body.ex-home .ex-dock:not(.ex-on){display:none}
+ html body:is(.ex-home,.ex-site) .ex-dock a{font-size:11px!important;min-width:0;white-space:normal;text-align:center;overflow-wrap:normal}
+ html body:is(.ex-home,.ex-site) .ex-dock a span{max-width:100%;font-size:inherit!important;line-height:1.16!important;white-space:normal}
+}
+@media(max-width:364px){html body:is(.ex-home,.ex-site) .ex-dock a{font-size:10px!important}}
+/* Non-Latin labels are UI text, not decorative display lettering. */
+html body #main :is(#topic-count,.ws-index){font-style:normal!important;font-weight:700!important;font-size:14px!important;line-height:1.4!important;letter-spacing:0!important}
+html body #main .bl-theory-content li::before{font:700 16px/1.4 var(--science-text)!important}
+html body.ex-lab .stage-caption b{font-style:normal!important;font-weight:700!important;font-size:var(--u-h4)!important;line-height:1.4!important;letter-spacing:-.01em!important}
+html body.ex-lab .bg-stage-foot em{font-style:normal!important;font-size:12px!important;line-height:1.4!important}
+@media(max-width:720px){html body .station .intro .sub{font-size:15px!important}}
+@media(max-width:480px){html body.ex-home .ex-mentor .ex-portrait{justify-self:center}}
+@media(max-width:480px){
+ html body #detail .sheet .portrait{float:none;display:block;width:66px;height:66px;margin:0 0 10px}
+ html body #detail .sheet h2{font-size:24px!important;line-height:1.25!important;overflow-wrap:normal}
+}
+/* The botanical header is a dark photographic surface in both themes. */
+html body.ex-lab.botanical .bot-heading h1{color:#fff9dd!important}
+html body.ex-lab.botanical .bot-heading .bot-kicker{color:#f3d199!important}
+@media print{html body.ex-lab.botanical .bot-heading h1{color:#172d22!important}}
+/* Active atlas destinations must remain legible on dark reading surfaces. */
+html[data-theme=dark] body.ex-lab :is(.ha-switch a[aria-current=true],.ha-steps #ha-next,.ca-switch button[aria-pressed=true]){
+ background:#d9e9a0!important;color:#153223!important;border-color:#d9e9a0!important
+}
