@@ -106,7 +106,7 @@ function quizChoice(i){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&el.quiz.animate)el.quiz.animate([{opacity:.3},{opacity:1}],{duration:230});
 }
 function route(){
- const id=location.hash==='#frog'?'frog':'fish';s.id=id;document.body.dataset.specimen=id;s.active=0;s.mode='outside';normalTask();paintMode();document.title=data().name+' · Анатомический атлас БиоЛаб';
+ const id=location.hash==='#frog'?'frog':'fish';s.id=id;document.body.dataset.specimen=id;s.active=0;s.mode='outside';normalTask();paintMode();document.title=data().name+' · Анатомический атлас · Ресурсный центр «Биология»';
 }
 function onPick(e){
  const b=e.target.closest('[data-index]');if(!b)return;const i=Number(b.dataset.index);s.quiz?quizChoice(i):choose(i);

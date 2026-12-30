@@ -1,0 +1,105 @@
+/* Expedition / biology. Private lab skin: instruments, navigation state and diagrams
+   retain their scientific colours. Only paint outside the specimens follows the theme. */
+body.ex-lab {
+ --xp:#f4f3e9;--xs:#fffef4;--xi:#192f27;--xm:#475d4e;--xl:#bdc8b5;--xt:#e5eadb;--xk:#305d40;--xg:#8b692f;
+ --xtitle:var(--ex-serif,LabField),Georgia,serif;--xsans:var(--ex-sans,Map),Arial,sans-serif;
+ --ink:var(--xi);--muted:var(--xm);--line:var(--xl);--ground:var(--xp);--paper:var(--xs);--fg-page:var(--xp);--fg-tint:var(--xt);--fg-link:var(--xk);--fg-btn:#254f3a;--serif:var(--xtitle);
+ background:var(--xp);color:var(--xi);
+}
+html[data-theme=dark] body.ex-lab{
+ --xp:#0d1e18;--xs:#192e23;--xi:#f5f5e8;--xm:#bbcab7;--xl:#425948;--xt:#253e2d;--xk:#c8e1b6;--xg:#dfbf79;--paper:var(--xs);--ink:var(--xi);--muted:var(--xm);--line:var(--xl);--fg-page:var(--xp);--ground:var(--xp);--fg-tint:var(--xt);--fg-link:var(--xk);--fg-btn:#234d36;color-scheme:dark;
+}
+.ex-lab main{--ground:var(--xp);--paper:var(--xs);--ink:var(--xi);--muted:var(--xm);--line:var(--xl);--fg-tint:var(--xt);--fg-link:var(--xk);--fg-btn:#285438}
+.ex-lab main :is(a,button,input,select,summary,textarea,[tabindex]):focus-visible{outline:3px solid var(--xg);outline-offset:4px}
+.ex-lab main :is(.bg-title,.vt-header,.bot-heading,.ca-title,.ha-hero,.scope-intro,.model-intro) h1{font:400 clamp(3rem,5.4vw,5.6rem)/1.01 var(--xtitle);letter-spacing:-.047em;color:var(--xi);text-wrap:balance}
+.ex-lab main :is(.bg-title,.ca-title) h1 em{color:var(--xk);font:italic 400 1em/1 var(--xtitle)}
+.ex-lab main :is(.bg-overline,.vt-kicker,.bot-kicker,.ca-kicker,.ha-kicker,.eyebrow,.ah-kicker){color:var(--xk);font:700 .66rem/1.5 var(--xsans);letter-spacing:.15em;text-transform:uppercase}
+.ex-lab main :is(.bg-plate,.bg-grid,.vt-work,.bot-work,.ca-deck,.ha-bench,.bench-layout,.modgrid){filter:drop-shadow(0 10px 17px #122c1810)}
+.ex-lab.lab-v3{--pg:var(--xp);--paper:var(--xs);--ink:var(--xi);--dim:var(--xm);--hair:var(--xl);--wash:var(--xt);--forest:var(--xk);--brass:var(--xg);--glass:#173626;--on:#fff9e9}
+html[data-theme=dark] .ex-lab.lab-v3{--on:#10281d}
+.ex-lab.bg-body{--bp:var(--xp);--bs:var(--xs);--bi:var(--xi);--bm:var(--xm);--bc:var(--xl);--bt:var(--xt);--bl:var(--xk);--bo:var(--xs);--by:var(--xg)}
+.ex-lab.vt{--vp:var(--xp);--vink:var(--xi);--vtext:var(--xm);--vg:var(--xk);--vline:var(--xl);--vsurface:var(--xs);--vchip:var(--xt)}
+.ex-lab.botanical{--bp:var(--xp);--bi:var(--xi);--bs:var(--xm);--bl:var(--xl);--bc:var(--xs);--bt:var(--xt);--br:var(--xk)}
+.ex-lab .ha-main{--ha-card:var(--xs);--ha-forest:#28513c;--ha-gold:var(--xg);--ha-pale:var(--xt)}
+.ex-lab .scope-stage{background:radial-gradient(ellipse at 45% 31%,#355946,#192e24 55%,#0b1e15 93%);color:#fffdec}
+.ex-lab .scope-stage :focus-visible{outline-color:#ffc975}
+.ex-lab:is(.scope-page,.model-page) main :is(.scope-intro,.model-intro){border-bottom:1px solid var(--xl);padding-bottom:clamp(15px,2vw,25px);margin-bottom:16px}
+.ex-lab .lab-atlas-entrance{background:linear-gradient(108deg,#192c1e,#224637);color:#fff9e8!important;border:1px solid #386747;box-shadow:none;border-radius:8px}
+.ex-lab .lab-atlas-entrance img{object-fit:cover;width:clamp(85px,17%,185px);border-radius:4px}
+.ex-lab .lab-atlas-entrance small,.ex-lab .lab-atlas-entrance b{color:#e0c78e}
+.ex-lab .lab-atlas-entrance strong{font:400 clamp(1.5rem,3.1vw,2.6rem)/1.1 var(--xtitle)}
+/* Catalog covers: the specimen is the exhibition; single action and generous quiet space. */
+.ex-lab .ex-lab-hero,.ex-lab .ah-hero{position:relative;isolation:isolate;overflow:hidden;color:#fffbea;background:#11271c;border:1px solid #3b5841;border-radius:8px;box-shadow:0 18px 42px #0d231a19}
+.ex-lab.lab-v3 .ex-lab-hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;padding:0;margin:clamp(14px,2vw,26px) 0 0;gap:0;min-height:340px}
+.ex-lab .ex-hubcopy,.ex-lab .ah-hero>div:first-child{align-self:center;position:relative;z-index:1;padding:clamp(24px,3.5vw,58px);max-width:790px;background:none}
+.ex-lab .ex-hubcopy:before,.ex-lab .ah-hero>div:first-child:before{content:"";display:block;width:40px;height:1px;background:#d8be80;margin-bottom:20px}
+.ex-lab .ex-lab-hero .eyebrow,.ex-lab .ah-hero .ah-kicker{color:#ddc892}
+.ex-lab.lab-v3 main .hubintro h1,.ex-lab .ah-hero h1{font:400 clamp(3.5rem,7vw,6.7rem)/.98 var(--xtitle);letter-spacing:-.05em;color:#fffbea;margin:6px 0 13px;overflow-wrap:normal}
+.ex-lab .ah-hero h1 em{color:#d4ddac;font:italic 400 1em/1 var(--xtitle)}
+.ex-lab .ex-hubcopy>p:not(.eyebrow),.ex-lab .ah-hero p{font:400 clamp(.98rem,1.25vw,1.15rem)/1.55 var(--xsans);color:#e0e6d7;max-width:45ch;margin:0 0 24px}
+.ex-lab main .ex-primary,.ex-lab .ah-start{color:#1b3022;text-decoration:none;font:700 .9rem/1.35 var(--xsans);background:#eadaac;border:1px solid #f5e9c3;border-radius:4px;min-height:44px;display:inline-flex;gap:16px;align-items:center;padding:10px 18px;transition:background .18s,transform .18s}
+.ex-lab main :is(.ex-primary,.ah-start):hover{background:#fcf3ce;transform:translateY(-2px)}
+.ex-lab :is(.ex-photo,.ah-hero-picture){margin:0;position:absolute;inset:0 0 0 auto;width:53%;height:auto;z-index:-1;overflow:hidden}
+.ex-lab :is(.ex-photo,.ah-hero-picture):after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11271c,transparent 32%),linear-gradient(0deg,#09251788,transparent 27%);pointer-events:none}
+.ex-lab .ex-photo img,.ex-lab .ah-hero-picture img{width:100%;height:100%;object-fit:cover;object-position:center 51%;display:block}
+.ex-lab .ex-photo figcaption,.ex-lab .ah-hero-picture>span{position:absolute;z-index:1;bottom:14px;right:16px;left:auto;background:#14261ae3;color:#f4eacb;border:1px solid #a4aa7466;padding:5px 10px;border-radius:3px;font:700 .6rem/1.5 var(--xsans);letter-spacing:.12em}
+.ex-lab .ex-photo figcaption span{color:#d0debd;margin-left:10px}
+.ex-lab .ex-indexhead{margin:clamp(26px,4vw,45px) 0 18px}
+.ex-lab .ex-indexhead h2,.ex-lab .ah-collection-head h2{font:400 clamp(2.25rem,4.3vw,4rem)/1.04 var(--xtitle);letter-spacing:-.045em}
+.ex-lab .ex-indexhead .eyebrow{margin-bottom:6px}
+.ex-lab .ah-hero{display:grid;grid-template-columns:minmax(0,55%) 1fr;min-height:350px}
+.ex-lab .ah-hero-picture img{object-position:56% 50%}
+.ex-lab .ah-collection-head{margin-top:clamp(30px,4vw,50px)}
+.ex-lab .ah-exhibit,.ex-lab.lab-v3 main .exhibit{border:1px solid var(--xl);border-radius:6px;background:var(--xs);box-shadow:none}
+.ex-lab.lab-v3 main .exhibit{border-bottom:2px solid #7f9b65}
+.ex-lab .ah-exhibit:hover,.ex-lab.lab-v3 main .exhibit:hover{border-color:var(--xk);box-shadow:0 9px 19px #182e2217}
+.ex-lab .lab-plate-label h2,.ex-lab.lab-v3 main .lab-plate-label h2,.ex-lab .ah-copy h2{font:400 clamp(1.75rem,2.8vw,2.7rem)/1.04 var(--xtitle);letter-spacing:-.035em}
+.ex-lab .ah-art{background:#efefe2;display:flex;align-items:center;justify-content:center}
+.ex-lab .ah-art img{object-fit:contain;width:100%;height:100%;min-height:0;max-height:235px}
+.ex-lab .ah-art>span{background:#182d23eb;color:#f5eed2;border:1px solid #b8c29370}
+.ex-lab .ah-link{border:1px solid var(--xl);color:var(--xk);border-radius:4px;background:var(--xt)}
+/* Field notebook: portable, readable, keyboard accessible, with no cloud storage. */
+.ex-lab .ex-register,.ex-lab .ex-record{font:400 15px/1.55 var(--xsans);letter-spacing:normal;color:var(--xi);position:relative;box-sizing:border-box}
+.ex-lab :is(.ex-register,.ex-record)[hidden]{display:none}
+.ex-lab .ex-register{margin-top:20px}
+.ex-lab .ex-register details,.ex-lab .ex-record{background:var(--xs);border:1px solid var(--xl);border-inline-start:3px solid var(--xg);border-radius:4px;padding:clamp(15px,2vw,24px)}
+.ex-lab .ex-register summary{cursor:pointer;min-height:42px;align-content:center;font-weight:700}.ex-lab .ex-register summary small{margin-left:10px;color:var(--xm);font-weight:400}
+.ex-lab .ex-register details[open] summary{border-bottom:1px solid var(--xl);padding-bottom:10px;margin-bottom:15px}
+.ex-lab .ex-record{margin:28px auto 0;max-width:1250px}
+.ex-lab.ca-page .ex-record{width:calc(100% - 2 * var(--g))}
+.ex-lab .ex-record .ex-prompt{font:400 clamp(1.6rem,2.8vw,2.4rem)/1.17 var(--xtitle);letter-spacing:-.025em;margin:7px 0 12px;max-width:39ch}
+.ex-lab .ex-tag,.ex-lab .ex-notehint{color:var(--xm);font:700 .67rem/1.5 var(--xsans);text-transform:uppercase;letter-spacing:.12em;display:block}
+.ex-lab .ex-notes{width:100%;max-width:62ch;min-height:72px;color:var(--xi);background:var(--xp);border:1px solid var(--xl);border-radius:4px;font:400 1rem/1.55 var(--xsans);padding:10px 14px;display:block;margin-top:4px}
+.ex-lab .ex-notes::placeholder{color:var(--xm);opacity:.87}
+.ex-lab .ex-noteflex{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ex-lab .ex-notebtn{font:700 .87rem/1.35 var(--xsans);min-height:44px;border:1px solid #34543e;background:#264d35;color:#fffbe6;border-radius:4px;padding:10px 15px;cursor:pointer}
+.ex-lab .ex-notebtn:disabled{opacity:.46;cursor:default}
+.ex-lab .ex-noteflex a,.ex-lab .ex-note-route{color:var(--xk);font-weight:700;font-size:.85rem;text-underline-offset:3px}
+.ex-lab .ex-entries{margin:8px 0 16px;padding-left:1.4rem}
+.ex-lab .ex-entries li{margin-bottom:12px;font-size:.95rem;overflow-wrap:anywhere}
+.ex-lab .ex-entries li p{white-space:pre-wrap;margin:3px 0 0}
+.ex-lab .ex-hint{font-size:.83rem;color:var(--xm);margin:7px 0}
+.ex-lab .ex-status{font-size:.84rem;color:var(--xk)}
+@media(max-width:760px){
+ .ex-lab.lab-v3 .ex-lab-hero,.ex-lab .ah-hero{min-height:0;grid-template-columns:1fr;padding:0}
+ .ex-lab .ex-hubcopy,.ex-lab .ah-hero>div:first-child{padding:24px 21px;max-width:none}
+ .ex-lab :is(.ex-photo,.ah-hero-picture){position:relative;inset:auto;width:100%;height:155px;z-index:0;grid-row:1}
+ .ex-lab :is(.ex-photo,.ah-hero-picture):after{background:linear-gradient(0deg,#11271c,transparent 46%)}
+ .ex-lab :is(.ex-photo,.ah-hero-picture) img{object-position:50% 46%}
+ .ex-lab .ex-photo figcaption,.ex-lab .ah-hero-picture>span{bottom:12px;right:12px}
+ .ex-lab .ex-hubcopy:before,.ex-lab .ah-hero>div:first-child:before{display:none}
+ .ex-lab.lab-v3 main .hubintro h1,.ex-lab .ah-hero h1{font-size:clamp(2.55rem,11.2vw,4.6rem)}
+ .ex-lab .ex-hubcopy>p:not(.eyebrow),.ex-lab .ah-hero p{margin-bottom:15px}
+ .ex-lab main :is(.bg-title,.vt-header,.bot-heading,.ca-title,.ha-hero,.scope-intro,.model-intro) h1{font-size:clamp(2.55rem,9.8vw,4.65rem)}
+}
+@media(max-width:480px){.ex-lab .ah-art>span{font-size:.45rem}.ex-lab .ex-register summary small{display:block;margin:4px 0}.ex-lab .ah-exhibit{grid-template-columns:minmax(77px,29%) minmax(0,1fr)}.ex-lab .ah-copy{padding:15px 11px}.ex-lab .ah-copy p{font-size:.85rem}.ex-lab .exhibit .lab-plate-label{min-width:0}.ex-lab main .ah-link{min-height:42px}}
+@media print{.ex-lab .ex-record,.ex-lab .ex-register{display:none!important}.ex-lab .hubintro,.ex-lab .ah-hero{border:0}}
+@media(prefers-reduced-motion:reduce){.ex-lab main *,.ex-lab main *:before,.ex-lab main *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Match the shell's exact type pair and theme tokens, with local fallbacks. */
+@font-face{font-family:LabField;src:url(serif.woff);font-weight:400;font-display:swap}@font-face{font-family:LabField;src:url(serif-i.woff);font-weight:400;font-style:italic;font-display:swap}
+.ex-lab .ex-record summary{cursor:pointer;min-height:32px;align-content:center;font-weight:700;list-style-position:inside}
+.ex-lab .ex-record summary small{color:var(--xm);font-size:.81rem;font-weight:400}
+.ex-lab .ex-record details[open] summary{border-bottom:1px solid var(--xl);padding-bottom:12px;margin-bottom:16px}
+.ex-lab :is(.ex-record,.ex-register) [hidden]{display:none!important}
+html body.ex-lab,html[data-theme=dark] body.ex-lab{background:var(--xp);color:var(--xi);--live-sans:var(--xsans);--live-serif:var(--xtitle)}
+.ex-lab main :is(.ca-title,.ca-inspect,.ha-console,.bg-guide,.bot-detail,.vt-key) :is(h2,h3),.ex-lab .ah-copy h2{font-family:var(--xtitle)}

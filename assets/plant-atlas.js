@@ -34,7 +34,7 @@
   function chooseModel(){
     const next = location.hash.toLowerCase()==='#leaf'?'leaf':'flower';
     Object.assign(state,{model:next,active:0,apart:false,quiz:false,step:0,solved:false,completed:false,order:[]});
-    document.title=data().title+' · Атлас растений · БиоЛаб';
+    document.title=data().title+' · Атлас растений · Ресурсный центр «Биология»';
     $$('[data-board]').forEach(n => n.hidden = n.dataset.board!==next);
     $$('[data-model]').forEach(n => n.dataset.model===next?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current'));
     $('#plate-code').textContent='Таблица '+(next==='flower'?'01':'02')+' / 02';
