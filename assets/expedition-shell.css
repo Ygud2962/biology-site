@@ -1,9 +1,15 @@
+/* Shared resource-centre typography. The two sites use byte-identical local typefaces. */
+@font-face{font-family:ScienceDisplay;src:url(expedition/display.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:ScienceDisplay;src:url(expedition/display-i.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:ScienceText;src:url(expedition/sans.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:ScienceText;src:url(expedition/sans-b.woff) format("woff");font-weight:700;font-display:swap}
+:root{--science-text:ScienceText,Arial,"DejaVu Sans",sans-serif;--science-display:ScienceDisplay,Georgia,"Times New Roman",serif}
 /* Original field-guide palette; positive and negative scientific feedback retain their own semantics. */
 @font-face{font-family:Expedition;src:url(expedition/display.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Expedition;src:url(expedition/display-i.woff) format("woff");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:Field;src:url(expedition/sans.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Field;src:url(expedition/sans-b.woff) format("woff");font-weight:700;font-display:swap}
-:root{--ex-bg:#f4f2e8;--ex-paper:#fffdf3;--ex-ink:#172d22;--ex-muted:#486050;--ex-line:#bfc7af;--ex-accent:#355f42;--ex-stain:#e8ebda;--ex-sun:#89642d;--ex-sans:Field,Arial,sans-serif;--ex-serif:Expedition,Georgia,serif;--ex-edge:clamp(19px,5.5vw,88px)}
+:root{--ex-bg:#f4f2e8;--ex-paper:#fffdf3;--ex-ink:#172d22;--ex-muted:#486050;--ex-line:#bfc7af;--ex-accent:#355f42;--ex-stain:#e8ebda;--ex-sun:#89642d;--ex-sans:ScienceText,Arial,"DejaVu Sans",sans-serif;--ex-serif:ScienceDisplay,Georgia,"Times New Roman",serif;--ex-edge:clamp(19px,5.5vw,88px)}
 :root[data-theme=dark]{--ex-bg:#0c2018;--ex-paper:#142d20;--ex-ink:#f1f3df;--ex-muted:#c4ceba;--ex-line:#405744;--ex-accent:#d9e9a0;--ex-stain:#203b2c;--ex-sun:#e6c58d}
 .ex-site :is(.ex-mast,.ex-footer,.ex-dock),.ex-home :is(.ex-footer,.ex-dock){box-sizing:border-box;font-family:var(--ex-sans);font-weight:400}
 .ex-mast{position:relative;z-index:5;background:#0e231b;color:#f4f3df;border:0}
@@ -62,3 +68,103 @@ html body.ex-reading.fg .section-hero .eyebrow{display:block;margin-top:13px}
 html body.ex-reading.fg .ex-teacher-lead{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;color:#f3f2e3;text-decoration:none;margin-top:20px;padding:6px 12px 6px 6px;background:#142d22cf;border:1px solid #d6e2b54f;border-radius:5px 28px 28px 5px}.ex-teacher-lead img{width:60px;height:75px;object-fit:cover;border-radius:2px}.ex-teacher-lead :is(small,strong,em){display:block}.ex-teacher-lead small{font:700 10px/1.4 var(--ex-sans);color:#d7e6b4}.ex-teacher-lead strong{font:400 24px/1.05 var(--ex-serif);margin:5px 0}.ex-teacher-lead em{font:400 11px/1.3 var(--ex-sans);color:#d5e0bd}.ex-teacher-lead:hover em{text-decoration:underline}
 @media(max-width:650px){html body.ex-reading.fg .section-hero:after{display:none!important}.ex-teacher-lead strong{font-size:20px}}
 @media print{html body.ex-reading.fg .section-hero{background:#fff!important}.ex-teacher-lead{display:none!important}}
+
+/* Expedition motion — decoration follows the document, never delays or hides navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+ :root{--ex-ease:cubic-bezier(.2,.75,.22,1);--ex-spring:cubic-bezier(.21,1.46,.44,1)}
+ ::view-transition-old(root){animation:ex-page-out 180ms ease-out both}
+ ::view-transition-new(root){animation:ex-page-in 340ms var(--ex-ease) both}
+ @keyframes ex-page-out{from{opacity:1}to{opacity:0}}
+ @keyframes ex-page-in{from{opacity:.35}to{opacity:1}}
+ @keyframes ex-arrive{from{opacity:.7;translate:0 10px}to{opacity:1;translate:0 0}}
+ @keyframes ex-header-enter{from{opacity:.8;translate:0 -7px}to{opacity:1;translate:0 0}}
+ @keyframes ex-search-enter{from{opacity:.65;translate:0 16px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes ex-pill-enter{from{opacity:.5;scale:.9}to{opacity:1;scale:1}}
+ @keyframes ex-edge-light{0%,20%{translate:-100% 0;opacity:0}35%{opacity:.6}65%{opacity:.16}95%,100%{translate:100% 0;opacity:0}}
+ @keyframes ex-heading-plate{0%,100%{transform:scale(1.015) translateX(-.15%)}50%{transform:scale(1.043) translateX(.25%)}}
+ html body.ex-reading{transition:background-color .36s,color .28s}
+ .ex-mast{isolation:isolate;overflow:clip}
+ .ex-mast::after{content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#c4d7a633,#d9e9a0aa,#ebce9550,transparent);animation:ex-edge-light 9s ease-in-out infinite;z-index:1}
+ .ex-mast .ex-brand{animation:ex-header-enter .57s var(--ex-ease)}
+ .ex-mast .ex-mast-actions{animation:ex-header-enter .67s var(--ex-ease)}
+ .ex-site .ex-dock,.ex-home .ex-dock.ex-on{animation:ex-arrive .48s var(--ex-ease)}
+ .ex-dock a,.ex-tool,.ex-guide,.ex-footer a{transition:background-color .24s,color .24s,border-color .24s,box-shadow .25s}
+ .ex-dock a svg,.ex-brand>svg,.ex-guide img,.ex-tool svg,.ex-tool span{transition:transform .32s var(--ex-spring),color .25s,box-shadow .3s}
+ .ex-dock a:active svg,.ex-tool:active svg,.ex-tool:active span{transform:scale(.86)}
+ .ex-tool:active{scale:.94}
+ .ex-tool.bl-theme-toggle[aria-pressed=true] span{animation:ex-theme-icon .55s var(--ex-ease)}
+ .ex-tool.bl-theme-toggle[aria-pressed=false] span{animation:ex-theme-icon .48s var(--ex-ease)}
+ @keyframes ex-theme-icon{from{opacity:.55;transform:rotate(-45deg) scale(.75)}to{opacity:1;transform:none}}
+ .ex-dock.ex-motion-ready{isolation:isolate}
+ .ex-dock.ex-motion-ready>a{z-index:1}
+ .ex-dock.ex-motion-ready>a[aria-current=page]:not(:hover):not(:focus-visible){background:transparent}
+ .ex-active-pill{display:block;position:absolute;pointer-events:none;z-index:0;left:0;top:0;width:0;height:0;border-radius:50px;background:#d9e9a0;box-shadow:inset 0 1px 0 #f5f8dc75,0 2px 11px #d7e99b36;opacity:0;transition:width .38s var(--ex-ease),height .38s var(--ex-ease),transform .38s var(--ex-ease),opacity .2s}
+ .ex-active-pill.ex-pill-show{opacity:1}
+ .ex-active-pill.ex-pill-initial{transition:none}
+ .ex-site .lookup[open],.ex-home .lookup[open]{animation:ex-search-enter .35s var(--ex-ease)}
+ .lookup[open] .lookup-head{animation:ex-arrive .34s var(--ex-ease)}
+ .lookup[open] .lookup-items>a{transition:background-color .18s,color .18s,translate .23s var(--ex-ease)}
+ .lookup[open] .lookup-items>a:nth-child(-n+5){animation:ex-arrive .31s var(--ex-ease) both}
+ .lookup[open] .lookup-items>a:nth-child(2){animation-delay:25ms}.lookup[open] .lookup-items>a:nth-child(3){animation-delay:50ms}.lookup[open] .lookup-items>a:nth-child(4){animation-delay:75ms}.lookup[open] .lookup-items>a:nth-child(5){animation-delay:100ms}
+ html body.ex-reading.fg .section-hero::before{content:"";display:block;position:absolute;inset:0;background:inherit!important;pointer-events:none;z-index:0;transform-origin:center;animation:ex-heading-plate 22s ease-in-out infinite;opacity:.94}
+ html body.ex-reading.fg .section-hero.ex-motion-off::before{animation-play-state:paused}
+ html body.ex-reading .section-hero :is(.eyebrow,h1,p){animation:ex-arrive .74s var(--ex-ease) both}
+ html body.ex-reading .section-hero h1{animation-delay:.06s}html body.ex-reading .section-hero p{animation-delay:.12s}
+ html body.ex-reading .section-hero .ex-teacher-lead{animation:ex-arrive .69s .18s var(--ex-ease) both;transition:background-color .3s,box-shadow .3s}
+ html body.ex-reading :is(.fg-grade,.toolbox,.material-item,.lesson-card,.contact-card,.schedule-card,.question-card,.goal-card,.topic-card,.info-box,.download-banner,.progress-container,.mode-switcher,.btn,.smallbutton,.fg-row,.option,.fg-summary){transition:background-color .28s,color .23s,border-color .28s,box-shadow .26s,translate .26s var(--ex-ease)}
+ html body.ex-reading :is(.fg-row,.ex-teacher-lead,.btn,.smallbutton):active{translate:0 1px}
+ html body.ex-reading :is(.fg-row i,.ex-teacher-lead img,.material-tag){transition:transform .32s var(--ex-spring),color .24s}
+ html body.ex-reading details[open]>.fg-summary{transition:background-color .25s}
+ html body.ex-reading details[open]>.fg-summary+*{animation:ex-arrive .27s var(--ex-ease)}
+ @media(hover:hover) and (pointer:fine){
+  .ex-dock a:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.08)}
+  .ex-brand:is(:hover,:focus-visible)>svg{transform:rotate(12deg)}
+  .ex-guide:is(:hover,:focus-visible) img{box-shadow:0 0 0 3px #d9e9a02d;transform:scale(1.05)}
+  .ex-tool:hover svg{transform:scale(1.1)}
+  .ex-site .lookup a:hover,.ex-home .lookup a:hover{translate:3px 0}
+  .ex-footer nav a:hover{color:#f2f1c2}
+  html body.ex-reading .fg-row:hover i{transform:translateX(4px)}
+  html body.ex-reading .ex-teacher-lead:hover{background-color:#244632;box-shadow:0 10px 24px #071b1555}
+  html body.ex-reading .ex-teacher-lead:hover img{transform:scale(1.04)}
+  html body.ex-reading :is(.material-item,.lesson-card,.contact-card,.goal-card):hover:not(:focus-within){translate:0 -2px;box-shadow:0 8px 22px #15291d17}
+ }
+ @media(max-width:630px){.ex-mast::after{animation-duration:13s}.ex-active-pill{border-radius:17px}html body.ex-reading.fg .section-hero::before{animation-duration:30s;transform-origin:64% center}}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-image-pair(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+ .ex-mast,.ex-mast *,.ex-dock,.ex-dock *,.lookup[open],.ex-reading .section-hero,.ex-reading .section-hero *{animation:none!important;transition:none!important}
+}
+@media print{html body.ex-reading.fg .section-hero::before{display:none!important}}
+
+.ex-mast.ex-motion-off::after{animation-play-state:paused}
+.ex-motion-preferences{display:flex;justify-content:flex-end;margin:9px 0 -1px}
+.ex-site .lookup .ex-motion-toggle,.ex-home .lookup .ex-motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:6px 10px;border:1px solid var(--ex-line);border-radius:40px;background:var(--ex-bg);color:var(--ex-ink);font:700 11px/1.3 var(--ex-sans);cursor:pointer;white-space:normal}
+.ex-site .lookup .ex-motion-toggle:disabled,.ex-home .lookup .ex-motion-toggle:disabled{cursor:default;opacity:.82}
+.ex-motion-toggle>span:first-child{display:block;position:relative;width:23px;height:13px;flex:none;background:var(--ex-line);border-radius:10px;transition:background-color .24s}
+.ex-motion-toggle>span:first-child::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--ex-paper);transition:transform .24s}
+.ex-motion-toggle[aria-pressed=true]>span:first-child{background:var(--ex-accent)}
+.ex-motion-toggle[aria-pressed=true]>span:first-child::after{transform:translateX(10px)}
+/* Preference applies to shared chrome and decorative reading pages, not scientific simulations. */
+html[data-science-motion=off]{scroll-behavior:auto!important}
+html[data-science-motion=off]::view-transition-group(*),html[data-science-motion=off]::view-transition-image-pair(*),html[data-science-motion=off]::view-transition-old(*),html[data-science-motion=off]::view-transition-new(*){animation:none!important}
+html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup),html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *,html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *::before,html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *::after,html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup)::before,html[data-science-motion=off] :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ :is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup),:is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *,:is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *::before,:is(.ex-home,.ex-reading,.ex-mast,.ex-dock,.ex-footer,.lookup) *::after{animation:none!important;transition:none!important}
+}
+
+.ex-active-pill{position:absolute;pointer-events:none}
+
+/* Type hierarchy and readable chrome, shared across both resource centres. */
+html,body{font-family:var(--science-text)}
+:where(main,article,section,aside,header,footer,nav){font-variant-numeric:tabular-nums}
+:where(h1,h2){font-family:var(--science-display)}
+:where(h3,h4,h5,h6){font-family:var(--science-text)}
+button,input,textarea,select,option{font-family:var(--science-text)!important}
+:where(output,kbd,samp,.flag b,.ex-home .flag b,.ex-home .ex-portrait figcaption span,.ex-home .ex-rows small){font-family:var(--science-text);font-variant-numeric:tabular-nums}
+@supports(font-variant-emoji:text){body{font-variant-emoji:text}}
+:is(.ex-brand small,.brand small,.mentor small,.ex-guide small,.base-title,.notation){font-family:var(--science-text)!important;line-height:1.35}
+@media(min-width:761px){:is(.ex-brand small,.brand small,.mentor small,.ex-guide small,.base-title,.notation){font-size:10px}}
+@media(min-width:365px) and (max-width:760px){:is(.ex-brand small,.brand small,.mentor small,.ex-guide small,.base-title,.notation){font-size:9px!important}.mentor b,.ex-guide strong{font-size:12px}}
+@media(max-width:364px){:is(.base-title,.brand small){font-size:9px!important}}

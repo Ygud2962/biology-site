@@ -1,7 +1,7 @@
 /* The learner's workbook. Scoped to the study page so lab and archive stay independent. */
 [data-study-app]{
  --ws-bg:#f5f3eb;--ws-card:#fdfbf4;--ws-ink:#1a352c;--ws-sub:#53645b;--ws-line:#c7ccbd;--ws-accent:#214f39;--ws-soft:#e1e8d9;--ws-bt:#fffdf2;
- --ws-serif:Field,Georgia,"Times New Roman",serif;
+ --ws-serif:ScienceText,Arial,"DejaVu Sans",sans-serif;
  color:var(--ws-ink);background:var(--ws-bg);font-family:var(--sans);min-height:70vh
 }
 html[data-theme=dark] [data-study-app]{

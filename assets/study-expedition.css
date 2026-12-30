@@ -4,7 +4,7 @@
 #main[data-study-app]{
  --ws-bg:var(--ex-bg,#f2f1e6);--ws-card:var(--ex-paper,#fbfaf1);--ws-ink:var(--ex-ink,#1d3025);--ws-sub:var(--ex-muted,#465c4c);
  --ws-line:var(--ex-line,#bac5af);--ws-accent:#2b5239;--ws-soft:#e2e6d5;--ws-bt:#fcfff3;--field-brass:#78582c;--field-line:#b1aa87;--field-numbers:#647355;
- --ws-serif:Expedition,NotebookSerif,Georgia,serif;--sans:Map,"Segoe UI",sans-serif;--pad:clamp(20px,5.2vw,84px);
+ --ws-serif:ScienceDisplay,Georgia,"Times New Roman",serif;--sans:ScienceText,Arial,"DejaVu Sans",sans-serif;--pad:clamp(20px,5.2vw,84px);
  color:var(--ws-ink);background:var(--ws-bg);font:400 16px/1.58 var(--sans)
 }
 html[data-theme=dark] #main[data-study-app]{--ws-bg:var(--ex-bg,#10221a);--ws-card:var(--ex-paper,#192d22);--ws-ink:var(--ex-ink,#f2f1de);--ws-sub:var(--ex-muted,#c1ccba);--ws-line:var(--ex-line,#4a5e4d);--ws-accent:#d6e69e;--ws-soft:#2d4232;--ws-bt:#192a1c;--field-brass:#e3bd83;--field-line:#66745c;--field-numbers:#b6c997}
@@ -108,3 +108,57 @@ html[data-theme=dark] #main :is(a,button,summary,input,select):focus-visible,htm
 #main .ws-cover .ws-cover-actions .bl-button.primary:hover{background:#eef3cc}
 #main .xp-caption{display:inline-flex;align-items:center;gap:8px;position:absolute;right:var(--pad);bottom:13px;padding:4px 9px;background:#10261cbb;color:#efefda;border-radius:3px;font:italic 400 20px/1.3 var(--ws-serif)}
 @media(max-width:580px){#main .ws-filters{grid-template-columns:minmax(123px,33%) minmax(0,1fr)}#main .xp-caption{right:10px;bottom:9px;font-size:15px}}
+
+/* Expedition motion: sequential arrivals, gestures and meaningful state changes.
+   The JS motion director does not animate readings, options or scores during unrelated edits. */
+#main[data-study-app] .bl-question,#main[data-study-app] .bl-card-face,
+#main[data-study-app] .bl-feedback,#main[data-study-app] .bl-hint{animation:none}
+#main[data-study-app] .bl-progress i{transform-origin:left center}
+#main[data-study-app] .study-stamp{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 17px/1 var(--sans);border:1px solid currentColor;color:var(--ws-accent);background:var(--ws-card)}
+#main[data-study-app] .bl-feedback.fail .study-stamp{color:var(--field-brass)}
+#main[data-study-app] .bl-feedback>span{display:flex;align-items:center;gap:10px;line-height:1.4}
+#main[data-study-app] .study-cover-light{position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden}
+#main[data-study-app] .study-cover-light::after{content:"";position:absolute;height:125%;width:48%;left:0;top:-12%;opacity:0;background:linear-gradient(90deg,transparent 0%,#d4c78713 45%,#e0ebac18 53%,transparent 100%);transform:translateX(-115%) skewX(-20deg)}
+@media screen and (prefers-reduced-motion:no-preference){
+ #main[data-study-app] .ws-plate img{animation:study-field-pan 3.8s cubic-bezier(.22,.8,.26,1) both}
+ #main[data-study-app] .study-cover-light::after{animation:study-field-light 3.1s .18s ease-out both}
+ #main[data-study-app] .bl-theory-hero::before{animation:study-plate-pan 2.4s cubic-bezier(.2,.8,.22,1) both}
+ #main[data-study-app] .bl-theory-hero .bl-kicker:before{display:inline-block;content:"";height:1px;width:18px;background:#d6e1a9;margin:0 9px 3px 0;transform-origin:left;animation:study-line 700ms .14s both}
+ #main[data-study-app] .bl-button,#main[data-study-app] .ws-ra .ws-solve,#main[data-study-app] .bl-icon-button,#main[data-study-app] .ws-tools-grid a{
+  transition:transform .2s cubic-bezier(.19,1,.22,1),background-color .2s,color .2s,border-color .2s,box-shadow .25s
+ }
+ #main[data-study-app] .bl-button.primary:is(:hover,:focus-visible){box-shadow:0 5px 16px color-mix(in srgb,var(--ws-accent) 22%,transparent)}
+ #main[data-study-app] .ws-cover .bl-button.primary:is(:hover,:focus-visible){box-shadow:0 5px 18px #cce49f40}
+ #main[data-study-app] :is(.bl-button,.ws-solve,.bl-icon-button):not(:disabled):active{transform:scale(.978)}
+ #main[data-study-app] .ws-row,#main[data-study-app] .ws-tools-grid a{transition:background-color .24s,border-color .24s,box-shadow .24s}
+ #main[data-study-app] :is(.ws-row,.ws-tools-grid a):hover{box-shadow:inset 3px 0 var(--field-line)}
+ #main[data-study-app] .ws-ra .ws-solve span,#main[data-study-app] .ws-cover-actions>a span{display:inline-block;transition:transform .20s ease}
+ #main[data-study-app] .ws-ra .ws-solve:is(:hover,:focus-visible) span{transform:translateX(3px)}
+ #main[data-study-app] .ws-cover-actions>a:is(:hover,:focus-visible) span{transform:translateY(3px)}
+ #main[data-study-app] .bl-option{transition:background-color .18s,border-color .18s,box-shadow .18s}
+ #main[data-study-app] .bl-option i{transition:background-color .18s,border-color .18s,transform .22s}
+ #main[data-study-app] .bl-option:has(:checked):not(:has(:disabled)) i{animation:study-check .29s cubic-bezier(.22,.85,.3,1)}
+ #main[data-study-app] .bl-free input,#main[data-study-app] .bl-match-row select,#main[data-study-app] .ws-filters input,#main[data-study-app] .ws-filters select,#main[data-study-app] .bl-select select{transition:border-color .16s,box-shadow .16s}
+ #main[data-study-app] .bl-session-positions button{transition:background-color .20s,border-color .20s,color .20s,transform .20s}
+ #main[data-study-app] .bl-session-positions button:not(:disabled):active{transform:scale(.93)}
+ #main[data-study-app] .bl-card-face{transform-origin:center;backface-visibility:hidden}
+ #main[data-study-app] .bl-feedback{position:relative}
+ #main[data-study-app] .bl-feedback::before{content:"";position:absolute;left:-3px;top:3px;bottom:3px;width:3px;border-radius:4px;background:var(--ws-accent);transform-origin:top;animation:study-border .48s cubic-bezier(.2,.75,.3,1) both;pointer-events:none}
+ #main[data-study-app] .bl-feedback.fail::before{background:var(--field-brass)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #main[data-study-app] .bl-button:not(:disabled):hover,#main[data-study-app] .ws-ra .ws-solve:hover,#main[data-study-app] .ws-tools-grid a:hover{transform:translateY(-2px)}
+ #main[data-study-app] .bl-button:not(:disabled):active,#main[data-study-app] .ws-ra .ws-solve:active{transform:scale(.978)}
+}
+@keyframes study-field-pan{from{transform:scale(1.075) translateX(-1%)}to{transform:none}}
+@keyframes study-field-light{0%{transform:translateX(-115%) skewX(-20deg);opacity:0}15%{opacity:.68}65%{opacity:1}100%{transform:translateX(300%) skewX(-20deg);opacity:0}}
+@keyframes study-plate-pan{from{transform:scale(1.07)}to{transform:none}}
+@keyframes study-line{from{transform:scaleX(.05);opacity:.5}to{transform:scaleX(1);opacity:1}}
+@keyframes study-check{0%{transform:scale(.76)}65%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes study-border{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce),print{
+ #main[data-study-app] *,#main[data-study-app] *::before,#main[data-study-app] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ #main[data-study-app] .study-cover-light::after,#main[data-study-app] .bl-feedback::before{display:none}
+}
+html[data-science-motion=off] #main[data-study-app] *,html[data-science-motion=off] #main[data-study-app] *::before,html[data-science-motion=off] #main[data-study-app] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-science-motion=off] #main[data-study-app] .study-cover-light::after,html[data-science-motion=off] #main[data-study-app] .bl-feedback::before{display:none}

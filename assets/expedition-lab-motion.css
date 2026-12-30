@@ -1,0 +1,85 @@
+/* Field station motion layer.
+   Only decorative light, fades, and the existing model animations are enhanced.
+   Instrument geometry, hit coordinates, measuring scales and state remain unchanged. */
+@media(prefers-reduced-motion:no-preference){
+ body.ex-lab[data-lab-motion=on] main{
+  --lm-ease:cubic-bezier(.2,.75,.2,1);
+  --lm-light:#d9e7aa;
+  --lm-gold:#e7bd78;
+  --lm-ink:#284c35;
+ }
+ html[data-theme=dark] body.ex-lab[data-lab-motion=on] main{--lm-light:#d8e8b0;--lm-gold:#e8c78c;--lm-ink:#abcda5}
+ /* A finite sweep of reflected studio light on optical plates: never catches clicks. */
+ body.ex-lab[data-lab-motion=on] .ex-lm-frame{isolation:isolate}
+ body.ex-lab[data-lab-motion=on] .ex-lm-static{position:relative}
+ .ex-lab .ex-lm-beam{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;z-index:3;pointer-events:none;opacity:0;clip-path:inset(0 round 4px)}
+ .ex-lab .ex-lm-beam::before{content:"";position:absolute;inset:-5% -45%;pointer-events:none;background:linear-gradient(107deg,transparent 35%,#e0efb309 42%,#fff4cc39 50%,#badeba18 55%,transparent 64%);transform:translateX(-52%)}
+ .ex-lab .ex-lm-beam.ex-lm-sweep{animation:lm-light-envelope 1.6s ease-out both}
+ .ex-lab .ex-lm-beam.ex-lm-sweep::before{animation:lm-light-travel 1.6s var(--lm-ease) both}
+ @keyframes lm-light-travel{from{transform:translateX(-53%)}to{transform:translateX(53%)}}
+ @keyframes lm-light-envelope{0%{opacity:0}18%{opacity:.42}53%{opacity:.54}100%{opacity:0}}
+ /* The photo galleries are intentional moving windows. Transform the photo,
+    never the surrounding hit target or the scientific illustration. */
+ body.ex-lab[data-lab-motion=on] :is(.ah-hero-picture,.ex-photo,.lab-plate-photo,.ah-art){overflow:hidden}
+ body.ex-lab[data-lab-motion=on] :is(.ah-hero-picture,.ex-photo) img{
+  transform:scale(1.055);
+  animation:lm-panorama 9s cubic-bezier(.12,.65,.21,1) both;
+  will-change:auto
+ }
+ @keyframes lm-panorama{from{transform:scale(1.135) translate3d(0,1%,0)}to{transform:scale(1.055) translate3d(0,0,0)}}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card{position:relative;isolation:isolate;transition:border-color .33s,box-shadow .35s var(--lm-ease),background .33s,transform .32s var(--lm-ease)}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,#83a99a,#eed5a1 56%,#e9edbf);opacity:.8;transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--lm-ease)}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card:is(:hover,:focus-within):after{transform:scaleX(1)}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card :is(.ah-art,.lab-plate-photo) img{transition:transform .72s var(--lm-ease),filter .55s;transform-origin:50% 50%}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card:is(:hover,:focus-within) :is(.ah-art,.lab-plate-photo) img{transform:scale(1.065);filter:saturate(1.06)}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card:is(:hover,:focus-within){border-color:var(--lm-ink);box-shadow:0 13px 28px #102c1c1d}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card .lab-plate-go b,body.ex-lab[data-lab-motion=on] .ex-lm-card :is(.ah-link,.ex-primary) span{display:inline-block;transition:transform .32s var(--lm-ease)}
+ body.ex-lab[data-lab-motion=on] .ex-lm-card:is(:hover,:focus-within) .lab-plate-go b,body.ex-lab[data-lab-motion=on] .ex-lm-card :is(.ah-link,.ex-primary):is(:hover,:focus-visible) span{transform:translateX(4px)}
+ /* Control feedback is tactile but stays in place. Native focus markers prevail. */
+ body.ex-lab[data-lab-motion=on] main :is(button,a.ah-link,a.ah-start,a.ex-primary,a.lab-atlas-entrance,.vt-switch a,.bot-tabs a,.ha-switch a){transition:background-color .24s,color .24s,border-color .24s,box-shadow .25s,filter .25s}
+ body.ex-lab[data-lab-motion=on] main :is(.objectivegroup,.bg-menu,.bg-parts,.vt-modes,.vt-choices,.ca-switch,.ca-picker,.ha-mode,.bot-controls,.bot-selector) button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #d8c38750,0 2px 8px #12332117}
+ body.ex-lab[data-lab-motion=on] main button:active:not(:disabled){filter:brightness(1.08)}
+ body.ex-lab[data-lab-motion=on] main details summary{transition:color .2s,background .28s}
+ body.ex-lab[data-lab-motion=on] main details summary:is(:hover,:focus-visible){color:var(--xk)}
+ body.ex-lab[data-lab-motion=on] main details[open] summary{color:var(--xk)}
+ /* No transform of #field, stage SVGs themselves or overlaid interactive pins.
+    The existing model transformations retain their original pivots. */
+ body.ex-lab[data-lab-motion=on] #lens{transition:box-shadow .42s,border-color .42s}
+ body.ex-lab[data-lab-motion=on] #lens.ex-lm-focused{box-shadow:inset 0 0 8px #f9e7bb71,0 0 0 2px #c7dbab95,0 0 32px #dbed9e2e}
+ body.ex-lab[data-lab-motion=on] .lens.flash:after{background:#e8f0ca;animation:lm-soft-exposure .45s var(--lm-ease) both}
+ @keyframes lm-soft-exposure{0%{opacity:0}24%{opacity:.27}100%{opacity:0}}
+ body.ex-lab[data-lab-motion=on] .bg-capshift{transition-duration:.84s;transition-timing-function:cubic-bezier(.21,.69,.22,1)}
+ body.ex-lab[data-lab-motion=on] .bg-wingshift{transition-duration:.92s;transition-timing-function:cubic-bezier(.2,.72,.24,1)}
+ body.ex-lab[data-lab-motion=on] .bg-laced,body.ex-lab[data-lab-motion=on] #bg-cut{transition-duration:.6s}
+ body.ex-lab[data-lab-motion=on] .bot-stage :is(.organ,.mark),body.ex-lab[data-lab-motion=on] .ca-svg-group{transition-duration:.92s;transition-timing-function:cubic-bezier(.2,.72,.22,1)}
+ body.ex-lab[data-lab-motion=on] #ratioBar{transition:width .64s var(--lm-ease)}
+ body.ex-lab[data-lab-motion=on] :is(.ha-pin,.vt-pin)[aria-pressed=true]{filter:drop-shadow(0 0 3px #d5be7775)}
+ body.ex-lab[data-lab-motion=on] .vt-pin[aria-pressed=true]:before,body.ex-lab[data-lab-motion=on] .ha-pin[aria-pressed=true] span{box-shadow:0 0 0 3px #ddc37b5b,0 3px 9px #17382649}
+ body.ex-lab[data-lab-motion=on] :is(.vt-pin,.ha-pin):is(:hover,:focus-visible){filter:drop-shadow(0 0 4px #e7cc8095)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ex-lab .ex-lm-beam,.ex-lab .ex-lm-beam:before{animation:none!important;display:none!important;opacity:0!important}
+ body.ex-lab :is(.ah-hero-picture,.ex-photo,.lab-plate-photo,.ah-art) img{transform:none!important;animation:none!important;transition:none!important}
+}
+@media print{.ex-lab .ex-lm-beam{display:none!important}}
+/* The shared user preference suppresses decorative motion independently of
+   the scientific model's own pause button. It also covers earlier UI entrance styles. */
+html[data-science-motion=off] body.ex-lab .ex-lm-beam{display:none!important}
+html[data-science-motion=off] body.ex-lab :is(.ah-hero-picture img,.ex-photo img,.ah-exhibit,.exhibit,.model,.scope-stage,.lens.flash:after){animation:none!important}
+html[data-science-motion=off] body.ex-lab :is(.vt-plate,.bot-heading):before,html[data-science-motion=off] body.ex-lab .vt-plate:after{animation:none!important}
+html[data-science-motion=off] body.ex-lab :is(.ah-art img,.lab-plate-photo img,.exhibit,.ah-exhibit){transition:none!important;transform:none!important}
+body.ex-lab[data-lab-motion=off] :is(.ah-hero-picture img,.ex-photo img,.ah-exhibit,.exhibit,.model,.scope-stage),
+body.ex-lab[data-lab-motion=off] .lens.flash:after,
+html[data-science-motion=off] body.ex-lab .lens.flash:after{animation:none!important}
+body.ex-lab[data-lab-motion=off] :is(.vt-plate,.bot-heading):before,
+body.ex-lab[data-lab-motion=off] .vt-plate:after{animation:none!important}
+body.ex-lab[data-lab-motion=off] :is(.ah-art img,.lab-plate-photo img,.exhibit,.ah-exhibit){transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:no-preference){
+ body.ex-lab[data-lab-motion=on] .vt-pin[aria-pressed=true]:before,
+ body.ex-lab[data-lab-motion=on] .ha-pin[aria-pressed=true] span{animation:lm-pin-halo .9s var(--lm-ease) both}
+ @keyframes lm-pin-halo{
+  0%{box-shadow:0 0 0 0 #ead394d0,0 3px 9px #17382649}
+  60%{box-shadow:0 0 0 9px #ddc37b22,0 3px 9px #17382649}
+  100%{box-shadow:0 0 0 3px #ddc37b5b,0 3px 9px #17382649}
+ }
+}
