@@ -1,0 +1,43 @@
+/* Shared visual extension of the Living BioLab art direction, scoped to 5 new anatomy environments. */
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body,.anatomy-hub){
+ --ap:var(--live-paper,#f5fafb);--as:var(--live-surface,#fff);--ai:var(--live-ink,#17263a);--am:var(--live-muted,#486278);--al:var(--live-line,#c6dce5);--ak:var(--live-key,#096d67);--at:#e4f3f3;
+ --aa:var(--live-aqua,#58ddd3);--ao:var(--live-orchid,#8f7bff);--au:var(--live-sun,#ffbb52);
+ background:radial-gradient(ellipse at 90% -6%,#8c75ff20,transparent 34%),radial-gradient(ellipse at 6% 35%,#5ed6c514,transparent 45%),var(--ap);color:var(--ai)
+}
+[data-theme=dark] body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body,.anatomy-hub){--ap:var(--live-paper,#111929);--as:var(--live-surface,#1b2840);--ai:var(--live-ink,#edf8ff);--am:var(--live-muted,#c0d1e3);--al:var(--live-line,#405371);--ak:var(--live-key,#88e6db);--at:#243852;color-scheme:dark}
+body.bg-body{--bp:var(--ap);--bs:var(--as);--bi:var(--ai);--bm:var(--am);--bc:var(--al);--bt:var(--at);--bl:var(--ak);--bo:var(--as);--by:#b68323}
+[data-theme=dark] body.bg-body{--bp:var(--ap);--bs:var(--as);--bi:var(--ai);--bm:var(--am);--bc:var(--al);--bt:var(--at);--bl:var(--ak);--bo:var(--as);--by:var(--au)}
+body.vt{--vp:var(--ap);--vink:var(--ai);--vtext:var(--am);--vg:var(--ak);--vline:var(--al);--vsurface:var(--as);--vchip:var(--at)}
+[data-theme=dark] body.vt{--vp:var(--ap);--vink:var(--ai);--vtext:var(--am);--vg:var(--ak);--vline:var(--al);--vsurface:var(--as);--vchip:var(--at)}
+body.botanical{--bp:var(--ap);--bi:var(--ai);--bs:var(--am);--bl:var(--al);--bc:var(--as);--bt:var(--at);--br:var(--ak)}
+[data-theme=dark] body.botanical{--bp:var(--ap);--bi:var(--ai);--bs:var(--am);--bl:var(--al);--bc:var(--as);--bt:var(--at);--br:var(--ak)}
+body:is(.ca-page,.ha-body,.anatomy-hub){--ground:var(--ap);--fg-page:var(--ap);--paper:var(--as);--ink:var(--ai);--muted:var(--am);--line:var(--al);--fg-tint:var(--at);--fg-link:var(--ak);--fg-btn:var(--ak);--accent:var(--ak)}
+[data-theme=dark] body:is(.ca-page,.ha-body,.anatomy-hub){--ground:var(--ap);--fg-page:var(--ap);--paper:var(--as);--ink:var(--ai);--muted:var(--am);--line:var(--al);--fg-tint:var(--at);--fg-link:var(--ak);--fg-btn:var(--ak);--accent:var(--ak)}
+.ha-main{--ha-forest:#176b75;--ha-pale:#e1f2f5;--ha-gold:#b17a22;--ha-card:var(--as)}
+[data-theme=dark] .ha-main{--ha-gold:var(--au);--ha-pale:#2c415b;--ha-forest:#1c6977}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) :is(.bg-title h1,.vt-header h1,.bot-heading h1,.ca-title h1,.ha-hero h1){font-family:Map,"Segoe UI",sans-serif;font-weight:750;letter-spacing:-.047em;font-size:clamp(38px,5vw,69px)}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) :is(.bg-title,.vt-header,.bot-heading,.ca-title,.ha-hero){position:relative}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) :is(.bg-overline,.vt-kicker,.bot-kicker,.ca-kicker,.ha-kicker){color:var(--ak)}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) :is(.bg-grid,.vt-work,.bot-bench,.ca-work,.ha-bench){filter:drop-shadow(0 12px 30px #15244013)}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) :is(.bg-menu,.vt-switch,.vt-modes,.bot-tabs,.ca-switch,.ha-switch){border-radius:16px;box-shadow:0 5px 16px #0b203216}
+body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) a:focus-visible,body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body) button:focus-visible{outline:3px solid var(--ak);outline-offset:3px}
+/* Catalog hero as an illuminated, full-color exhibit; each card shows the original model. */
+.anatomy-hub .ah-hero{background:#18253a;color:#f8fbff;position:relative;border-radius:24px;border:1px solid #66cfd365;box-shadow:0 24px 65px #15244025;min-height:390px}
+.anatomy-hub .ah-hero>div:first-child{background:radial-gradient(ellipse at 0 95%,#226d68aa,transparent 70%),linear-gradient(110deg,#19203b,#172b40);z-index:1}
+.anatomy-hub .ah-hero h1{font:750 clamp(58px,6vw,100px)/.95 Map,"Segoe UI",sans-serif;letter-spacing:-.065em;margin:17px 0}.anatomy-hub .ah-hero h1 em{color:#7de9dc;font-family:Map,"Segoe UI",sans-serif;font-style:normal;font-weight:750}.anatomy-hub .ah-hero .ah-kicker{color:#8fece0}.anatomy-hub .ah-hero p{color:#e4edf6}.anatomy-hub .ah-start{background:#64dfcf;color:#122d3c;border:0;box-shadow:0 5px 18px #3ae9d06b}.anatomy-hub .ah-start:hover{background:#a1f5e4}.anatomy-hub .ah-hero-picture:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#172638 0%,transparent 26%),linear-gradient(0deg,#12243a85,transparent 35%);pointer-events:none}.anatomy-hub .ah-hero-picture>span{z-index:1;background:#182b44d9}.anatomy-hub .ah-collection-head h2{font:750 clamp(32px,4vw,54px)/1.05 Map,"Segoe UI",sans-serif;letter-spacing:-.048em}.anatomy-hub .ah-exhibit{border-radius:18px;box-shadow:0 12px 34px #183e4610;--ex:#206d68;--exbg:#d9f2e8;border:1px solid var(--al);background:linear-gradient(135deg,var(--as) 70%,#58ddd317)}
+.anatomy-hub .ah-exhibit:nth-child(2){--ex:#326a96;--exbg:#cfeaff}.anatomy-hub .ah-exhibit:nth-child(3){--ex:#24906a;--exbg:#cdf2d5}.anatomy-hub .ah-exhibit:nth-child(4){--ex:#7662d6;--exbg:#e6dfff}.anatomy-hub .ah-exhibit:nth-child(5){--ex:#bd6d47;--exbg:#ffe4cf}
+.anatomy-hub .ah-art{background:radial-gradient(ellipse at 40% 20%,white,var(--exbg));border-right:1px solid var(--al);display:flex;align-items:center;justify-content:center}
+.anatomy-hub .ah-art img{object-fit:contain;width:100%;height:100%;max-height:260px;min-height:0;mix-blend-mode:multiply;padding:4px}
+.anatomy-hub .ah-art>span{background:var(--ex);color:white;border:0;box-shadow:0 3px 10px #15244045}.anatomy-hub .ah-copy h2{font:750 clamp(24px,2.6vw,34px)/1.12 Map,"Segoe UI",sans-serif;letter-spacing:-.04em}.anatomy-hub .ah-link{border-radius:9px;background:color-mix(in srgb,var(--ex) 9%,var(--as));color:var(--ak)}.anatomy-hub .ah-link:hover{background:color-mix(in srgb,var(--ex) 20%,var(--as))}
+[data-theme=dark] .anatomy-hub .ah-exhibit{background:linear-gradient(145deg,var(--as),#263354);border-color:var(--al);box-shadow:0 14px 42px #080c1c3a}
+@media(max-width:650px){.anatomy-hub .ah-hero{min-height:0;border-radius:16px}.anatomy-hub .ah-hero h1{font-size:53px}.anatomy-hub .ah-hero-picture:after{background:linear-gradient(180deg,#172638,transparent 40%)}.anatomy-hub .ah-collection-head h2{font-size:33px}.anatomy-hub .ah-exhibit{border-radius:12px}.anatomy-hub .ah-copy h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){body:is(.bg-body,.vt,.botanical,.ca-page,.ha-body,.anatomy-hub) *{scroll-behavior:auto!important}}
+.anatomy-hub .ah-hero:before{content:"";position:absolute;z-index:2;left:-20%;width:65%;height:3px;bottom:0;background:linear-gradient(90deg,transparent,#8f7bff,#58ddd3,#ffbb52,transparent);filter:drop-shadow(0 0 8px #83f7df);animation:ah-spectrum 8s ease-in-out infinite;pointer-events:none}
+.anatomy-hub .ah-hero>div:first-child{isolation:isolate}.anatomy-hub .ah-hero>div:first-child:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 10% 73%,#4bd8c92b,transparent 40%),radial-gradient(ellipse at 70% 8%,#a88eff20,transparent 50%);animation:ah-lumen 7s ease-in-out infinite alternate}
+@keyframes ah-spectrum{0%{transform:translateX(0)}100%{transform:translateX(210%)}}
+@keyframes ah-lumen{from{transform:scale(1);opacity:.8}to{transform:scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.anatomy-hub .ah-hero:before,.anatomy-hub .ah-hero>div:first-child:before{animation:none!important}}
+.bg-body #bg-stage{--field:#deecdf;--field-type:#2d5556;background-image:radial-gradient(ellipse at 48% 39%,#f8ffed 0%,#d9f2e4 43%,#b5d8d7 81%,#c6d5ed 100%),repeating-linear-gradient(0deg,#365b6020 0 1px,transparent 1px 5px);border-color:#9dbfc2}
+[data-theme=dark] .bg-body #bg-stage{--field:#d4efdf;--field-type:#214f56}
+.bg-body #bg-stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 20%,#fffdbf80,transparent 42%),radial-gradient(ellipse at 83% 79%,#79e5de42,transparent 52%);animation:ah-lumen 9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.bg-body #bg-stage:after{animation:none!important}}
